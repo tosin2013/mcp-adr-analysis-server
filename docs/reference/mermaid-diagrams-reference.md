@@ -398,9 +398,12 @@ All diagrams use consistent color schemes:
 
 ### Example Styling:
 ```mermaid
-style Start fill:#e1f5ff
-style Success fill:#d4edda
-style Error fill:#f8d7da
+flowchart LR
+    Start --> Success
+    Start --> Error
+    style Start fill:#e1f5ff
+    style Success fill:#d4edda
+    style Error fill:#f8d7da
 ```
 
 ## Helper Functions
