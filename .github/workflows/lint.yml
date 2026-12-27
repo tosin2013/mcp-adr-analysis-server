@@ -80,3 +80,14 @@ jobs:
             echo "Run 'npm run format' to fix formatting issues"
           fi
         continue-on-error: true
+
+  mermaid:
+    name: Mermaid diagrams
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+      - name: Check Mermaid diagrams parse
+        uses: jasonworden/mermaid-lint-action@7a0f981f42a8575e90ed64c8175056f4ac0ca090 # v1.6.0
