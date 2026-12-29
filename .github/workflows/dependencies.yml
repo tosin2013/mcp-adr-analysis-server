@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: ['24', 'latest']
+        node-version: ['24', '26']
 
     steps:
       - name: Checkout PR code

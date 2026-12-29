@@ -435,7 +435,7 @@ npm run test:performance -- --verbose
 
 The project includes automated testing in CI with:
 
-- **Node.js 24.x**
+- **Node.js 24.x and 26.x**
 - **Cross-platform testing** (Ubuntu, macOS, Windows)
 - **Coverage reporting** with threshold enforcement
 - **Performance regression detection**

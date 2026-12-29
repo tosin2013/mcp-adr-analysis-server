@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24]
+        node-version: [24, 26]
       fail-fast: false
 
     steps:
@@ -68,7 +68,7 @@ jobs:
       #   -> Token length: 0
       #   error -- Upload queued for processing failed:
       #            {"message":"Token required because branch is protected"}
-      # With fail_ci_if_error: true that fails `test (20)`, and it had blocked
+      # With fail_ci_if_error: true that fails the coverage job, and it had blocked
       # all 13 open Dependabot PRs -- every dependency and security update in
       # the repository -- while 13 high-severity advisories sat on main.
       #
@@ -104,7 +104,6 @@ jobs:
       # shipped in 2.6.13 and broke every AI path for npm consumers (#1409).
       # `npm run health` cannot: startup never loads those modules.
       - name: Verify the packaged artifact resolves at runtime
-        if: matrix.node-version == '24'
         run: bash scripts/verify-packaged-runtime.sh
 
       - name: Test MCP server health check
