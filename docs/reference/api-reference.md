@@ -2,6 +2,8 @@
 
 Use the [tool directory](./tool-directory.mdx) to check available tools and parameter names. This guide includes examples and historical entries for removed tools.
 
+For resource reads, open the [resource directory](./resource-directory.mdx). The [MCP client API](./comprehensive-api-reference.md) shows how to connect, discover templates and handle responses.
+
 ## 🎯 Quick Navigation
 
 ### **🔍 Core Analysis Tools**

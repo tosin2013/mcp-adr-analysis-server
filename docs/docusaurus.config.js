@@ -114,6 +114,16 @@ const config = {
             items: [
               {
                 type: 'doc',
+                docId: 'reference/resource-directory',
+                label: 'Resource directory',
+              },
+              {
+                type: 'doc',
+                docId: 'reference/comprehensive-api-reference',
+                label: 'MCP client API',
+              },
+              {
+                type: 'doc',
                 docId: 'reference/api-reference',
                 label: 'API Reference',
               },
@@ -159,6 +169,10 @@ const config = {
               {
                 label: 'Tool directory',
                 to: '/reference/tool-directory',
+              },
+              {
+                label: 'Resource directory',
+                to: '/reference/resource-directory',
               },
               {
                 label: 'API Reference',
