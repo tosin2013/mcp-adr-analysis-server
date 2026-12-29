@@ -1256,7 +1256,7 @@ These map directly to DAG task nodes with `dependsOn` relationships.
 
 ## References
 
-- [Validated Patterns: Kubernetes](../../patterns/infrastructure/kubernetes.yaml)
+- [Validated patterns](./validated-patterns-implementation.md)
 - [Bootstrap Validation Loop Implementation](../../src/tools/bootstrap-validation-loop-tool.ts)
 - [Tool Context Documentation](../context/README.md)
 

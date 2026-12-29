@@ -6,7 +6,7 @@
 
 ---
 
-# Bootstrap Deployment Plan
+## Bootstrap Deployment Plan
 
 ## Status
 

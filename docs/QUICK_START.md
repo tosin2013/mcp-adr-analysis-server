@@ -1,6 +1,6 @@
 # 🚀 Quick Start — TypeDoc API Documentation
 
-> **Looking for the project quick start?** See the [README installation section](../README.md#-quick-installation) or [First Steps tutorial](./tutorials/01-first-steps.md).
+> **Looking for the project quick start?** See the [README installation section](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/README.md#-quick-installation) or [First Steps tutorial](./tutorials/01-first-steps.md).
 
 This page covers generating **TypeDoc API docs** from the root package scripts.
 
@@ -58,5 +58,5 @@ python3 -m http.server 8081
 
 ## 📎 Related Docs
 
-- [README local docs section](../README.md#viewing-documentation-locally)
+- [README local docs section](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/README.md#viewing-documentation-locally)
 - [Reference index](./reference/index.md)

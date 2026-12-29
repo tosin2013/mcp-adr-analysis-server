@@ -4,7 +4,7 @@
 
 **Prerequisites**:
 
-- Node.js ≥20.0.0 installed
+- Node.js ≥24.0.0 installed
 - An MCP-compatible client — [Claude Desktop](https://claude.ai/download), [Cline](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev), [Cursor](https://cursor.sh/), or [Windsurf](https://codeium.com/windsurf)
 - Basic understanding of software architecture
 - Text editor or IDE
@@ -67,7 +67,7 @@ npm install -g mcp-adr-analysis-server
 mcp-adr-analysis-server --version
 ```
 
-You should see output like: `MCP ADR Analysis Server v2.14.12`
+Check that the command prints the server name and installed version.
 
 If you installed from source instead of globally, run this first from the repository root:
 
@@ -404,7 +404,7 @@ Use the new **research-driven ADR validation** to check if your documented decis
 
 ### Environment Check: ✓ PASSED
 
-- Node.js v20.0.0 (meets requirements)
+- Node.js v24.0.0 (meets requirements)
 - npm packages installed correctly
 - No conflicting frameworks detected
 

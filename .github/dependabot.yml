@@ -19,6 +19,11 @@ updates:
           - 'major'
           - 'minor'
           - 'patch'
+      # The coverage provider requires the exact Vitest version as a peer.
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
       # Other production dependencies
       production-dependencies:
         patterns:
@@ -33,8 +38,6 @@ updates:
       # Development dependencies
       development-dependencies:
         patterns:
-          - 'vitest'
-          - '@vitest/*'
           - 'typescript'
           - 'eslint*'
           - 'prettier*'
@@ -124,6 +127,10 @@ updates:
     labels:
       - 'github-actions'
       - 'security'
+    # Update generated workflows together with their source via gh-aw.
+    exclude-paths:
+      - '.github/workflows/*.lock.yml'
+      - '.github/workflows/agentics-maintenance.yml'
     # The github/gh-aw-actions/* pins live inside .github/workflows/*.lock.yml,
     # which are COMPILED ARTIFACTS produced by the gh-aw compiler — not files
     # meant to be hand-edited. Dependabot rewrites the pinned SHA in place

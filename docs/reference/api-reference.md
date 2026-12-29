@@ -1,10 +1,6 @@
-# 📖 Complete API Reference
+# API reference
 
-**MCP ADR Analysis Server** - All available tools, parameters, and usage examples
-
-> **Version**: 2.14.12 | **Tools**: 63 tools (on wire) | **Updated**: September 2026
-
----
+Use the [tool directory](./tool-directory.mdx) to check available tools and parameter names. This guide includes examples and historical entries for removed tools.
 
 ## 🎯 Quick Navigation
 
@@ -893,7 +889,6 @@
 > **⚠️ Removed in ADR-023.** Use the MCP host's native directory-listing capability instead.
 
 ~~**Purpose**: List directory contents securely with filtering options~~
-```
 
 ---
 

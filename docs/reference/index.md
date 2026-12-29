@@ -9,6 +9,8 @@ Technical reference documentation for the MCP ADR Analysis Server.
 
 ## Contents
 
+- [Tool directory](./tool-directory.mdx) — Search tools by name, purpose or input.
+
 - [API Reference](./api-reference.md) - MCP tools, resources, and prompts
 - [Comprehensive API Reference](./comprehensive-api-reference.md) - Extended resource and tool details
 - [API Documentation Guide](./api-documentation.md) - How to use generated TypeDoc output

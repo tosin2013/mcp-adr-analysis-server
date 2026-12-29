@@ -10,20 +10,25 @@
       "version": "v9",
       "sha": "373c709c69115d41ff229c7e5df9f8788daa9553"
     },
-    "github/gh-aw-actions/setup-cli@v0.86.2": {
+    "github/gh-aw-actions/setup-cli@v0.88.4": {
       "repo": "github/gh-aw-actions/setup-cli",
-      "version": "v0.86.2",
-      "sha": "6aab9e5b5c91c615506061f09bedd81a23babe3c"
+      "version": "v0.88.4",
+      "sha": "be41add0f204de343293628bb99a72a3894cfd7a"
     },
-    "github/gh-aw-actions/setup@v0.86.2": {
+    "github/gh-aw-actions/setup@v0.88.4": {
       "repo": "github/gh-aw-actions/setup",
-      "version": "v0.86.2",
-      "sha": "6aab9e5b5c91c615506061f09bedd81a23babe3c"
+      "version": "v0.88.4",
+      "sha": "be41add0f204de343293628bb99a72a3894cfd7a"
     },
     "softprops/action-gh-release@v2": {
       "repo": "softprops/action-gh-release",
       "version": "v2",
       "sha": "a06a81a03ee405af7f2048a818ed3f03bbf83c7b"
+    },
+    "softprops/action-gh-release@v3.0.3": {
+      "repo": "softprops/action-gh-release",
+      "version": "v3.0.3",
+      "sha": "efb35369e0ad2afab669f228072c1b0d510eae64"
     }
   }
 }

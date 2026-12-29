@@ -30,7 +30,7 @@ npm run dev
 
 | Requirement | Version | Check Command    |
 | ----------- | ------- | ---------------- |
-| Node.js     | 20.0.0+ | `node --version` |
+| Node.js     | 24.0.0+ | `node --version` |
 | npm         | 9.0.0+  | `npm --version`  |
 | Git         | 2.0+    | `git --version`  |
 

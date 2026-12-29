@@ -7,8 +7,8 @@ const darkCodeTheme = require('prism-react-renderer').themes.dracula;
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'MCP ADR Analysis Server',
-  tagline: 'AI-powered architectural analysis for intelligent development workflows',
-  favicon: 'img/favicon.ico',
+  tagline: 'Check architectural decisions against your code',
+  favicon: 'img/adr.svg',
 
   // Set the production url of your site here
   url: 'https://tosin2013.github.io',
@@ -20,7 +20,6 @@ const config = {
   projectName: 'mcp-adr-analysis-server',
 
   onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
 
   // Even if you don't use internalization, you can use this field to set useful
   // metadata like html lang. For example, if your site is Chinese, you may want
@@ -43,6 +42,8 @@ const config = {
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
           exclude: [
+            'README.md', // index.md owns the root route
+            'api/**', // TypeDoc copies Markdown into api/media
             '**/node_modules/**',
             '**/.docusaurus/**',
             '**/build/**',
@@ -74,34 +75,41 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       image: 'img/og-image.png',
+      docs: { sidebar: { autoCollapseCategories: true } },
       navbar: {
-        title: 'MCP ADR Analysis Server',
+        title: 'MCP ADR',
         logo: {
           alt: 'MCP ADR Analysis Server Logo',
-          src: 'img/logo.png',
+          src: 'img/adr.svg',
         },
         items: [
           {
             type: 'doc',
             docId: 'how-to-guides/installation-guide',
             position: 'left',
-            label: '🚀 Get Started',
+            label: 'Install',
           },
           {
             type: 'doc',
             docId: 'tutorials/index',
             position: 'left',
-            label: '🎓 Tutorials',
+            label: 'Tutorials',
           },
           {
             type: 'doc',
             docId: 'how-to/index',
             position: 'left',
-            label: '🛠️ How-To',
+            label: 'Guides',
+          },
+          {
+            type: 'doc',
+            docId: 'reference/tool-directory',
+            label: 'Tools',
+            position: 'left',
           },
           {
             type: 'dropdown',
-            label: '📖 Reference',
+            label: 'Reference',
             position: 'left',
             items: [
               {
@@ -120,7 +128,7 @@ const config = {
             type: 'doc',
             docId: 'explanation/index',
             position: 'left',
-            label: '💡 Explanation',
+            label: 'Concepts',
           },
           {
             href: 'https://github.com/tosin2013/mcp-adr-analysis-server',
@@ -141,12 +149,16 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Get Started',
-                to: '/diataxis-index',
+                label: 'Install',
+                to: '/how-to-guides/installation-guide',
               },
               {
                 label: 'Tutorials',
-                to: '/tutorials/01-first-steps',
+                to: '/tutorials/first-steps',
+              },
+              {
+                label: 'Tool directory',
+                to: '/reference/tool-directory',
               },
               {
                 label: 'API Reference',
@@ -197,6 +209,7 @@ const config = {
 
   markdown: {
     mermaid: true,
+    hooks: { onBrokenMarkdownLinks: 'warn' },
   },
   themes: [
     '@docusaurus/theme-mermaid',
@@ -204,6 +217,8 @@ const config = {
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
+        docsDir: '.',
+        indexBlog: false,
         docsRouteBasePath: '/',
       },
     ],

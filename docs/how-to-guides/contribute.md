@@ -8,7 +8,7 @@ This guide explains how to contribute to the MCP ADR Analysis Server project. We
 
 ### Prerequisites
 
-- Node.js 20.0.0 or higher
+- Node.js 24.0.0 or higher
 - npm 9.0.0 or higher
 - Git
 - Basic understanding of TypeScript and MCP
@@ -235,7 +235,7 @@ npm run test:integration
 - [README.md](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/README.md) - Project overview
 - [API Reference](../reference/api-reference.md) - Technical documentation
 - [Troubleshooting Guide](./troubleshooting.md) - Common issues
-- [Developer Guidance](../notes/DEVELOPER_GUIDANCE.md) - Development details
+- [Developer Guidance](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/docs/notes/DEVELOPER_GUIDANCE.md) - Development details
 
 ### Support
 
@@ -258,6 +258,6 @@ Thank you for contributing to the MCP ADR Analysis Server project!
 
 - [README.md](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/README.md)
 - [API Reference](../reference/api-reference.md)
-- [Developer Guidance](../notes/DEVELOPER_GUIDANCE.md)
+- [Developer Guidance](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/docs/notes/DEVELOPER_GUIDANCE.md)
 - [Testing Guide](../TESTING_GUIDE.md)
 - [Troubleshooting Guide](./troubleshooting.md)

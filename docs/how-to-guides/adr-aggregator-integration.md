@@ -242,7 +242,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Install MCP ADR Server
         run: npm install -g @tosin2013/mcp-adr-analysis-server

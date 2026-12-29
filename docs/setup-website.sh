@@ -66,16 +66,16 @@ check_node() {
     
     if ! command -v node &> /dev/null; then
         print_error "Node.js is not installed"
-        print_info "Please install Node.js ≥18.0.0 from https://nodejs.org/"
+        print_info "Please install Node.js ≥24.0.0 from https://nodejs.org/"
         exit 1
     fi
     
     NODE_VERSION=$(node --version | cut -d'v' -f2)
     MAJOR_VERSION=$(echo $NODE_VERSION | cut -d'.' -f1)
     
-    if [ "$MAJOR_VERSION" -lt 18 ]; then
+    if [ "$MAJOR_VERSION" -lt 24 ]; then
         print_error "Node.js version $NODE_VERSION is too old"
-        print_info "Please upgrade to Node.js ≥18.0.0"
+        print_info "Please upgrade to Node.js ≥24.0.0"
         exit 1
     fi
     

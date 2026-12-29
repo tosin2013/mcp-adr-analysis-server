@@ -4,7 +4,7 @@ The MCP ADR Analysis Server is a [Model Context Protocol](https://modelcontextpr
 
 ## Core Architecture
 
-- **Runtime**: Node.js 20+ with strict ESM modules
+- **Runtime**: Node.js 24+ with strict ESM modules
 - **Language**: TypeScript with full strict mode
 - **Protocol**: MCP SDK (`@modelcontextprotocol/sdk`)
 - **AI Backend**: OpenRouter API for LLM-powered analysis

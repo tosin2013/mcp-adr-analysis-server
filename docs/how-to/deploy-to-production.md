@@ -13,7 +13,7 @@ description: Complete guide for production deployment of MCP ADR Analysis Server
 
 ### System Requirements
 
-- **Node.js**: ≥20.0.0 (LTS recommended)
+- **Node.js**: ≥24.0.0 (LTS recommended)
 - **NPM**: ≥9.0.0
 - **Memory**: Minimum 2GB RAM, 4GB+ recommended
 - **Storage**: 1GB+ free space for cache and logs

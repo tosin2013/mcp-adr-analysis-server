@@ -44,4 +44,4 @@ Then open `http://localhost:8080`.
 
 - [Quick Start for docs](../QUICK_START.md)
 - [Reference index](./index.md)
-- [README local docs instructions](../../README.md#viewing-documentation-locally)
+- [README local docs instructions](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/README.md#viewing-documentation-locally)

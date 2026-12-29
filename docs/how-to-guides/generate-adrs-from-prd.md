@@ -6,7 +6,7 @@ This guide helps you bootstrap architectural decisions for new projects using a 
 
 ### Required Software
 
-- **Node.js** ≥20.0.0
+- **Node.js** ≥24.0.0
 - **MCP Client** (Claude Desktop, Cline, Cursor, or Windsurf)
 - **PRD.md file** with your project requirements
 

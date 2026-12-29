@@ -59,7 +59,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Configure Git
@@ -268,9 +268,10 @@ jobs:
       - name: Update draft with current PR info
         id: update-draft
         if: steps.config.outputs.enabled == 'true' && steps.should-skip.outputs.should_skip == 'false'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           PR_NUMBER="${{ github.event.pull_request.number }}"
-          PR_TITLE="${{ github.event.pull_request.title }}"
           PR_AUTHOR="${{ github.event.pull_request.user.login }}"
           PR_URL="${{ github.event.pull_request.html_url }}"
 
@@ -514,6 +515,8 @@ jobs:
 
       - name: Create and push tag at version-bump commit
         if: steps.config.outputs.enabled == 'true' && steps.should-skip.outputs.should_skip == 'false' && env.BUMP_SHA
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           set -euo pipefail
           git fetch --quiet origin main
@@ -541,7 +544,7 @@ jobs:
           git tag -a "$TAG_NAME" "$BUMP_SHA" -m "Release $TAG_NAME
 
           Auto-release following PR merge:
-          - ${{ github.event.pull_request.title }}
+          - $PR_TITLE
           - PR #${{ github.event.pull_request.number }} by @${{ github.event.pull_request.user.login }}
           - Type: ${{ steps.version-type.outputs.version_type }} version bump
           - Tagged at version-bump commit $BUMP_SHA (package.json verified to match $TAG_NAME)
@@ -594,11 +597,13 @@ jobs:
 
       - name: Summary
         if: steps.config.outputs.enabled == 'true' && steps.should-skip.outputs.should_skip == 'false'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           echo "## 🎉 Auto-release completed!" >> $GITHUB_STEP_SUMMARY
           echo "**Version**: v${{ env.NEW_VERSION }}" >> $GITHUB_STEP_SUMMARY
           echo "**Type**: ${{ steps.version-type.outputs.version_type }} bump" >> $GITHUB_STEP_SUMMARY
-          echo "**Triggered by**: ${{ github.event.pull_request.title }} (#${{ github.event.pull_request.number }})" >> $GITHUB_STEP_SUMMARY
+          echo "**Triggered by**: $PR_TITLE (#${{ github.event.pull_request.number }})" >> $GITHUB_STEP_SUMMARY
           echo "**Author**: @${{ github.event.pull_request.user.login }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
@@ -619,6 +624,8 @@ jobs:
 
       - name: Skipped Summary
         if: steps.config.outputs.enabled == 'false' || steps.should-skip.outputs.should_skip == 'true'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           echo "## ⏭️ Auto-release skipped" >> $GITHUB_STEP_SUMMARY
           if [[ "${{ steps.config.outputs.enabled }}" == "false" ]]; then
@@ -626,7 +633,7 @@ jobs:
           else
             echo "**Reason**: PR has skip label" >> $GITHUB_STEP_SUMMARY
           fi
-          echo "**PR**: ${{ github.event.pull_request.title }} (#${{ github.event.pull_request.number }})" >> $GITHUB_STEP_SUMMARY
+          echo "**PR**: $PR_TITLE (#${{ github.event.pull_request.number }})" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "To enable auto-release, update `.github/auto-release.config.json` or remove skip labels." >> $GITHUB_STEP_SUMMARY
 

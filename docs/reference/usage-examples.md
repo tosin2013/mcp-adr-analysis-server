@@ -361,7 +361,7 @@ Access structured data through MCP resources:
 ## 🔗 Next Steps
 
 - **[Installation Guide](../how-to-guides/installation-guide.md)** - Complete installation and configuration
-- **[ADR Examples](./adrs/)** - See real ADRs from this project
+- **[ADR Examples](../adrs/README.md)** - See real ADRs from this project
 - **[Deploy Your Own Server](../how-to-guides/deploy-your-own-server.md)** - Deploy your own MCP server
 
 ---

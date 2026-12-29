@@ -19,7 +19,7 @@
 
 ---
 
-## 🚀 Quick Start Prompting
+## Quick Start Prompting
 
 ### 📌 Use `.mcp-server-context.md` First!
 
@@ -61,7 +61,7 @@ Output: "Provide architectural insights and ADR suggestions"
 
 ---
 
-## 🎨 Basic Prompting Patterns
+## Basic Prompting Patterns
 
 ### Pattern 1: Single Tool Analysis
 
@@ -98,7 +98,7 @@ Output: "Provide architectural insights and ADR suggestions"
 
 ---
 
-## 🧠 Advanced Prompting Techniques
+## Advanced Prompting Techniques
 
 ### Chain-of-Thought Prompting
 
@@ -175,7 +175,7 @@ Leverage the memory system:
 
 ---
 
-## 🛠️ Tool-Specific Prompting
+## Tool-Specific Prompting
 
 ### analyze_project_ecosystem
 
@@ -240,7 +240,7 @@ Focus on [SPECIFIC_AREAS] and provide confidence-scored insights."
 
 ---
 
-## 🔄 Multi-Tool Workflows
+## Multi-Tool Workflows
 
 ### Workflow 1: New Project Setup
 
@@ -272,7 +272,7 @@ Focus on [SPECIFIC_AREAS] and provide confidence-scored insights."
 
 ---
 
-## 🔧 Troubleshooting Prompts
+## Troubleshooting Prompts
 
 ### When Tools Return Errors
 
@@ -313,7 +313,7 @@ Focus on [SPECIFIC_AREAS] and provide confidence-scored insights."
 
 ---
 
-## 📋 Best Practices & Templates
+## Best Practices & Templates
 
 ### Template Library
 

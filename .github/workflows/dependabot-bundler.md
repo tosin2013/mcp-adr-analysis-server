@@ -53,7 +53,7 @@ Group the PRs into these bundles:
 #### Bundle 1: MCP SDK Updates (Manual Review Required)
 
 - Any PR updating `@modelcontextprotocol/sdk`
-- Flag as requiring enhanced testing: Node 20 AND Node 22 matrix
+- Flag as requiring enhanced testing: Node 24 integration tests
 - Note any breaking changes in the SDK changelog
 
 #### Bundle 2: Production Dependencies

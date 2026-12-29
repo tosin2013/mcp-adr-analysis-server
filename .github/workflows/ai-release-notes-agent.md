@@ -24,7 +24,7 @@ tools:
   bash: true
   web-fetch:
 post-steps:
-  - uses: softprops/action-gh-release@v2
+  - uses: softprops/action-gh-release@v3.0.3
     with:
       tag_name: ${{ github.ref_name || inputs.tag }}
       body_path: ./release-notes.md
@@ -162,5 +162,5 @@ Omit any category section that has no entries. Do not include empty sections.
 
 - Ensure `release-notes.md` exists and is non-empty
 - Ensure the version number appears in the file
-- The post-step will use `softprops/action-gh-release@v2` to publish the release notes as the GitHub Release body
+- The post-step will use `softprops/action-gh-release@v3.0.3` to publish the release notes as the GitHub Release body
 ```

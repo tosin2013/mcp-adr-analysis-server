@@ -1,67 +1,329 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #646cff;
-  --ifm-color-primary-dark: #4d56ff;
-  --ifm-color-primary-darker: #3d47ff;
-  --ifm-color-primary-darkest: #1a24ff;
-  --ifm-color-primary-light: #7b82ff;
-  --ifm-color-primary-lighter: #8b91ff;
-  --ifm-color-primary-lightest: #b3b8ff;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #00685c;
+  --ifm-color-primary-dark: #00594e;
+  --ifm-color-primary-darker: #005247;
+  --ifm-color-primary-darkest: #003c35;
+  --ifm-color-primary-light: #007669;
+  --ifm-color-primary-lighter: #007c6e;
+  --ifm-color-primary-lightest: #008575;
+  --ifm-heading-color: #102f32;
+  --ifm-font-color-base: #294547;
+  --ifm-font-family-base: 'Inter', system-ui, sans-serif;
+  --ifm-navbar-height: 4.25rem;
+  --ifm-navbar-shadow: none;
+  --ifm-code-font-size: 90%;
+  --ifm-line-height-base: 1.7;
+  --ifm-footer-background-color: #102f32;
+  --edge: #d4e2de;
+  --wash: #f0f7f4;
+  --docusaurus-highlighted-code-line-bg: #00766515;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #7b82ff;
-  --ifm-color-primary-dark: #646cff;
-  --ifm-color-primary-darker: #5660ff;
-  --ifm-color-primary-darkest: #3d47ff;
-  --ifm-color-primary-light: #9298ff;
-  --ifm-color-primary-lighter: #a0a5ff;
-  --ifm-color-primary-lightest: #c5c9ff;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-background-color: #101e22;
+  --ifm-navbar-background-color: #101e22;
+  --ifm-background-surface-color: #192e31;
+  --ifm-color-primary: #8beacb;
+  --ifm-color-primary-dark: #68e1bb;
+  --ifm-color-primary-darker: #4ddbb1;
+  --ifm-color-primary-darkest: #32d2a6;
+  --ifm-color-primary-light: #9ef0d7;
+  --ifm-color-primary-lighter: #b1f5de;
+  --ifm-color-primary-lightest: #cefbea;
+  --ifm-heading-color: #edf9f5;
+  --ifm-font-color-base: #cedfde;
+  --edge: #345050;
+  --wash: #1a3033;
+  --docusaurus-highlighted-code-line-bg: #86ffcc19;
 }
 
-/* Custom styles for better documentation experience */
-.markdown h1:first-child {
-  margin-bottom: 1.5rem;
+.navbar {
+  border-bottom: 1px solid var(--edge);
+  padding-inline: 3vw;
 }
-
-.markdown > h2 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+.navbar__title {
+  font-size: 1.18rem;
+  letter-spacing: -0.04em;
 }
-
-.markdown > h3 {
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
+.navbar__link,
+.menu__link {
+  font-size: 0.92rem;
 }
-
-/* Code blocks */
-.prism-code {
-  font-size: 0.9rem;
+.menu__link {
+  line-height: 1.45;
+  padding-block: 0.5rem;
 }
-
-/* Admonitions */
-.admonition {
-  margin-bottom: 1rem;
+.markdown h1,
+.markdown h2 {
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
-
-/* Tables */
-.markdown table {
-  display: table;
-  width: 100%;
+.markdown h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
 }
-
-/* Mermaid diagrams */
+.markdown h2 {
+  font-size: 1.7rem;
+}
+.markdown {
+  overflow-wrap: anywhere;
+}
+.markdown table,
 .mermaid {
-  text-align: center;
-  margin: 1rem 0;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.markdown a {
+  text-underline-offset: 0.2em;
+}
+.footer.footer--dark {
+  --ifm-footer-background-color: #102f32;
+}
+:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.adr-home {
+  max-width: 71rem;
+  margin: 0 auto 4rem;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+  border-bottom: 1px solid var(--edge);
+}
+.eyebrow,
+.trace-head,
+.trace small {
+  font-weight: 650;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--ifm-color-primary);
+}
+.adr-home .intro h1 {
+  margin: 1.2rem 0;
+  font-size: clamp(2.5rem, 4.6vw, 4.35rem);
+  letter-spacing: -0.06em;
+  line-height: 1.03;
+  text-wrap: pretty;
+}
+.intro p {
+  font-size: 1.12rem;
+  max-width: 48ch;
+}
+.start-links p {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin: 1.75rem 0 0;
+}
+.start-links a,
+.directory button {
+  background: #00685c;
+  color: white;
+  font-weight: 650;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  font-family: var(--ifm-font-family-base);
+  padding: 0.85rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+.start-links a + a {
+  background: transparent;
+  color: var(--ifm-heading-color);
+  border-color: var(--edge);
+}
+.start-links a:hover,
+.directory button:hover {
+  background: #004c43;
+  color: white;
+  text-decoration: none;
+}
+
+.trace {
+  color: #f2fffa;
+  padding: clamp(1.25rem, 3vw, 2.3rem);
+  background:
+    radial-gradient(#ffffff14 1px, transparent 1px) 0 0/16px 16px,
+    #103639;
+  border-radius: 1.2rem;
+  box-shadow: 0 14px 32px #10363919;
+}
+.trace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.trace-head > div {
+  background: #09272a;
+  padding: 0.2rem;
+  border-radius: 0.45rem;
+}
+.trace button {
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-family: var(--ifm-font-family-base);
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+.trace button[aria-pressed='true'] {
+  color: #103639;
+  background: #a5f0d3;
+}
+.trace button:focus-visible {
+  outline-color: white;
+}
+.trace-flow {
+  margin-top: 1.8rem;
+}
+.trace-flow > div {
+  position: relative;
+  margin-left: 0.5rem;
+  padding: 0 0 1.4rem 1.65rem;
+  border-left: 1px solid #7dbab1;
+}
+.trace-flow > div::before {
+  content: '';
+  position: absolute;
+  left: -0.4rem;
+  top: 0.15rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: #a5f0d3;
+  border: 2px solid #103639;
+  box-shadow: 0 0 0 1px #a5f0d3;
+  border-radius: 50%;
+}
+.trace-flow > div:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.trace small {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #a5f0d3;
+}
+.trace .conflict small {
+  color: #ffbd88;
+}
+.trace .conflict::before {
+  background: #ffbd88;
+  box-shadow: 0 0 0 1px #ffbd88;
+}
+.trace samp {
+  font-weight: 500;
+  font-size: 1.05rem;
+  font-family: ui-monospace, monospace;
+}
+.adr-home h2 {
+  margin-top: 2.3rem;
+}
+.paths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.paths p {
+  margin: 0;
+}
+.paths a {
+  display: block;
+  height: 100%;
+  padding: 1.35rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--edge);
+  font-size: 0.95rem;
+  color: inherit;
+}
+.paths a::first-line {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  font-family: ui-monospace, monospace;
+}
+.paths strong {
+  display: block;
+  margin: 0.7rem 0 0.4rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--ifm-heading-color);
+}
+.paths a:hover {
+  background: var(--wash);
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+.directory input {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.85rem;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: var(--wash);
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+}
+.directory details {
+  border-top: 1px solid var(--edge);
+  padding: 1rem 0;
+}
+.directory summary {
+  cursor: pointer;
+  color: var(--ifm-color-primary);
+}
+.directory summary code {
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+.directory details[open] summary {
+  margin-bottom: 1rem;
+}
+.directory dt {
+  font-weight: bold;
+}
+.directory dd {
+  margin: 0 0 0.75rem;
+}
+@media (max-width: 860px) {
+  .adr-home pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .intro,
+  .paths {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    gap: 2rem;
+    padding-top: 1rem;
+  }
+  .paths a {
+    padding: 1rem;
+  }
+  .adr-home .intro h1 {
+    font-size: clamp(2.3rem, 8vw, 3.2rem);
+  }
 }

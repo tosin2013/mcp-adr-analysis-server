@@ -21,4 +21,4 @@ This directory consolidates historical and active planning documents for the MCP
 
 - [ADRs](../adrs/) — Architectural Decision Records
 - [How-to Guides](../how-to-guides/) — Operational playbooks
-- [CHANGELOG](../../CHANGELOG.md) — Release history
+- [CHANGELOG](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/CHANGELOG.md) — Release history
