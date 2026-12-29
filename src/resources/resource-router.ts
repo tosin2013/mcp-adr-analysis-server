@@ -44,12 +44,18 @@ export class ResourceRouter {
     this.routes.push(registration);
   }
 
+  private routePath(url: URL): string {
+    // adr://adr/001 splits the registered /adr/{id} path across host and pathname.
+    // Keep path-only URIs such as adr:///adr/001 working too.
+    return url.protocol === 'adr:' && url.host ? `/${url.host}${url.pathname}` : url.pathname;
+  }
+
   /**
    * Route a URI to its handler and execute
    */
   async route(uri: string): Promise<ResourceGenerationResult> {
     const url = new URL(uri);
-    const path = url.pathname;
+    const path = this.routePath(url);
 
     // Try to match pattern
     for (const route of this.routes) {
@@ -105,7 +111,7 @@ export class ResourceRouter {
   canRoute(uri: string): boolean {
     try {
       const url = new URL(uri);
-      const path = url.pathname;
+      const path = this.routePath(url);
 
       for (const route of this.routes) {
         if (this.matchPattern(route.pattern, path)) {
