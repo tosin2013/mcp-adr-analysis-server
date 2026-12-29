@@ -203,6 +203,26 @@ describe('MCP protocol', () => {
     expect(res.content[0]).toHaveProperty('type');
   }, 180_000);
 
+  it('lists URI templates separately from concrete resources (#1848)', async () => {
+    const { resources } = await client.listResources();
+    for (const { uri } of resources) {
+      expect(uri).not.toMatch(/[{}]/);
+    }
+
+    const { resourceTemplates } = await client.listResourceTemplates();
+    expect(resourceTemplates.map(template => template.uriTemplate).sort()).toEqual([
+      'adr://adr/{id}',
+      'adr://pattern/{name}',
+      'adr://pattern_base_code/{platform}',
+      'adr://pattern_sources/{platform}',
+      'adr://research/{topic}',
+      'adr://rule/{rule_id}',
+      'adr://technology/{name}',
+      'adr://todo/{task_id}',
+      'adr://validated_pattern/{platform}',
+    ]);
+  });
+
   it('lists resources, and every concrete one dispatches to a handler', async () => {
     // 16 of the 17 concrete resources advertised here were dead: src/index.ts derived the
     // resource name from `url.pathname`, but for a non-special scheme like `adr://adr_list`
@@ -231,12 +251,10 @@ describe('MCP protocol', () => {
     try {
       const { resources } = await own.listResources();
 
-      // Templates cannot be read literally; they belong in resources/templates/list.
-      const concrete = resources.filter(r => !r.uri.includes('{'));
-      expect(concrete.length).toBeGreaterThan(10);
+      expect(resources.length).toBeGreaterThan(10);
 
       const unreachable: string[] = [];
-      for (const r of concrete) {
+      for (const r of resources) {
         try {
           await own.readResource({ uri: r.uri }, { timeout: 15_000 });
         } catch (e) {
