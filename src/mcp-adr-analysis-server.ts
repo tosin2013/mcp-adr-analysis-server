@@ -12,6 +12,7 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
   ListResourcesRequestSchema,
+  ListResourceTemplatesRequestSchema,
   ReadResourceRequestSchema,
   ListPromptsRequestSchema,
   GetPromptRequestSchema,
@@ -406,33 +407,6 @@ export class McpAdrAnalysisServer {
             description: 'Current project status and health metrics aggregated from all sources',
             mimeType: 'application/json',
           },
-          // NEW Phase 2 Templated Resources
-          {
-            uri: 'adr://adr/{id}',
-            name: 'ADR by ID',
-            description: 'Individual Architectural Decision Record by ID or title match',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://research/{topic}',
-            name: 'Research by Topic',
-            description: 'Research documents filtered by topic with full content',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://todo/{task_id}',
-            name: 'Todo by Task ID',
-            description:
-              'Individual task details by ID or title match with dependencies and history',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://rule/{rule_id}',
-            name: 'Rule by ID',
-            description:
-              'Individual architectural rule by ID or name match with violations and usage stats',
-            mimeType: 'application/json',
-          },
           // NEW Phase 3 Advanced Resources
           {
             uri: 'adr://deployment_status',
@@ -460,20 +434,6 @@ export class McpAdrAnalysisServer {
             name: 'Project Metrics',
             description:
               'Code metrics and quality scores including codebase stats, quality assessment, and git metrics',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://technology/{name}',
-            name: 'Technology by Name',
-            description:
-              'Individual technology analysis by name with usage, relationships, and adoption status',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://pattern/{name}',
-            name: 'Pattern by Name',
-            description:
-              'Individual pattern analysis by name with quality metrics, relationships, and examples',
             mimeType: 'application/json',
           },
           // NEW Phase 4 Final Resources
@@ -506,33 +466,80 @@ export class McpAdrAnalysisServer {
               'Complete catalog of validated deployment patterns for different platforms (OpenShift, Kubernetes, Docker, Node.js, Python, MCP, A2A) with bill of materials, deployment phases, validation checks, and authoritative sources',
             mimeType: 'application/json',
           },
-          {
-            uri: 'adr://validated_pattern/{platform}',
-            name: 'Validated Pattern by Platform',
-            description:
-              'Individual validated pattern by platform type (openshift, kubernetes, docker, nodejs, python, mcp, a2a) with complete bill of materials, deployment phases, validation checks, health checks, and authoritative sources for LLM research',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://pattern_sources/{platform}',
-            name: 'Pattern Authoritative Sources',
-            description:
-              'Authoritative documentation and repository sources for a specific platform pattern, prioritized by importance with query instructions for LLMs',
-            mimeType: 'application/json',
-          },
-          {
-            uri: 'adr://pattern_base_code/{platform}',
-            name: 'Pattern Base Code Repository',
-            description:
-              'Base code repository information for a platform pattern including URL, integration instructions, required files, and script entrypoint',
-            mimeType: 'application/json',
-          },
           // NEW Knowledge Graph Resource (ADR-018)
           {
             uri: 'knowledge://graph',
             name: 'Session & Tool-Usage State',
             description:
               'Read-only session state structure with nodes (intents, ADRs, tools, code files) and edges (relationships). Zero token cost for querying state. Use update_knowledge tool to modify.',
+            mimeType: 'application/json',
+          },
+        ],
+      };
+    });
+
+    this.server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => {
+      return {
+        resourceTemplates: [
+          {
+            uriTemplate: 'adr://adr/{id}',
+            name: 'ADR by ID',
+            description: 'Individual Architectural Decision Record by ID or title match',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://research/{topic}',
+            name: 'Research by Topic',
+            description: 'Research documents filtered by topic with full content',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://todo/{task_id}',
+            name: 'Todo by Task ID',
+            description:
+              'Individual task details by ID or title match with dependencies and history',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://rule/{rule_id}',
+            name: 'Rule by ID',
+            description:
+              'Individual architectural rule by ID or name match with violations and usage stats',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://technology/{name}',
+            name: 'Technology by Name',
+            description:
+              'Individual technology analysis by name with usage, relationships, and adoption status',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://pattern/{name}',
+            name: 'Pattern by Name',
+            description:
+              'Individual pattern analysis by name with quality metrics, relationships, and examples',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://validated_pattern/{platform}',
+            name: 'Validated Pattern by Platform',
+            description:
+              'Individual validated pattern by platform type (openshift, kubernetes, docker, nodejs, python, mcp, a2a) with complete bill of materials, deployment phases, validation checks, health checks, and authoritative sources for LLM research',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://pattern_sources/{platform}',
+            name: 'Pattern Authoritative Sources',
+            description:
+              'Authoritative documentation and repository sources for a specific platform pattern, prioritized by importance with query instructions for LLMs',
+            mimeType: 'application/json',
+          },
+          {
+            uriTemplate: 'adr://pattern_base_code/{platform}',
+            name: 'Pattern Base Code Repository',
+            description:
+              'Base code repository information for a platform pattern including URL, integration instructions, required files, and script entrypoint',
             mimeType: 'application/json',
           },
         ],
