@@ -20,7 +20,7 @@ The documentation automatically deploys to GitHub Pages when:
 
 1. **Build Phase:**
    - Checks out repository with full history
-   - Sets up Node.js 20 with npm caching
+   - Sets up Node.js 24 with npm caching
    - Installs dependencies with `npm ci`
    - Builds Docusaurus with `npm run build`
    - Verifies build output integrity
@@ -299,4 +299,4 @@ npm run build 2>&1 | grep -i error
 
 **Last Updated:** 2025-01-04
 **Docusaurus Version:** 3.9.1
-**Node Version:** 20.x
+**Node Version:** 24.x

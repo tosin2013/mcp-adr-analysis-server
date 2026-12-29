@@ -61,7 +61,6 @@ jobs:
         uses: release-drafter/release-drafter@v7
         with:
           config-name: release-drafter.yml
-          disable-autolabeler: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -265,13 +264,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          # NOTE: Node 22.x currently ships with npm 10.x, NOT npm 11. The "Verify
-          # npm version" step below force-installs npm@11.5.1+ because OIDC Trusted
-          # Publishing AUTH is only supported on npm >= 11.5.1. (npm 10 can SIGN
-          # provenance, which is why earlier failures showed `Signed provenance
-          # statement` succeed and then `PUT` 404 — npm 10 silently fell back to
-          # legacy auth. See npm/cli#9088 for the misleading-404 symptom.)
-          node-version: '22'
+          # Check the bundled npm version before using OIDC Trusted Publishing.
+          node-version: '24'
           cache: 'npm'
           registry-url: 'https://registry.npmjs.org'
 

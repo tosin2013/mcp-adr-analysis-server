@@ -260,9 +260,9 @@ test('myTool finds files', async () => {
 
 ## References
 
-- **ADR-018**: [Atomic Tools Architecture](../adrs/adr-018-atomic-tools-architecture.md)
+- **ADR-018**: [Atomic Tools Architecture](./adrs/adr-018-atomic-tools-architecture.md)
 - **Template**: [Atomic Tool Template](atomic-tool-template.md)
-- **ADR-005**: [Testing and Quality Assurance Strategy](../adrs/adr-005-testing-and-quality-assurance-strategy.md)
+- **ADR-005**: [Testing and Quality Assurance Strategy](./adrs/adr-005-testing-and-quality-assurance-strategy.md)
 - **Issue #311**: Test Infrastructure Improvements (parent EPIC)
 
 ## Success Metrics (To Be Updated)

@@ -1,97 +1,60 @@
 ---
 title: MCP ADR Analysis Server
+description: Check architecture decisions against source code, investigate drift and document the evidence with your MCP client.
 slug: /
+hide_table_of_contents: true
+displayed_sidebar: null
+pagination_next: null
+hide_title: true
+hide_last_update_time: true
+hide_last_update_author: true
 ---
+import DriftExample from '@site/src/components/DriftExample';
 
-# MCP ADR Analysis Server
+<div className="adr-home">
+<div className="intro">
+<div>
+<div className="eyebrow">MCP ADR Analysis Server</div>
 
-**Your ADRs are lying to you.** This MCP server catches it.
+# Does your code still follow your decisions?
 
-Live drift detection validates architectural decisions against your actual code — plus content safety, decision memory, and 63 tools powered by your host LLM via CE-MCP.
+Connect your AI assistant to a project. Compare architectural decision records (ADRs) with the code and find the files behind each discrepancy.
+
+<div className="start-links">
+
+[Install the server →](./how-to-guides/installation-guide.md)
+[Browse tools](./reference/tool-directory.mdx)
+
+</div>
+</div>
+<DriftExample />
+</div>
+
+## Start with a question
+
+<div className="paths">
+
+[01 / Discovery **Where are our ADRs?** Find existing decisions and identify gaps in the record.](./how-to-guides/work-with-existing-adrs.md)
+
+[02 / Analysis **What changed?** Review an existing project and compare decisions with implementation.](./tutorials/02-existing-projects.md)
+
+[03 / Authoring **How do I record a decision?** Walk through your first analysis and write an ADR.](./tutorials/01-first-steps.md)
+
+</div>
+
+## Run your first review
+
+Install with Node.js 24 or later. The default mode uses your MCP client's model without a separate API key.
 
 ```bash
 npm install -g mcp-adr-analysis-server
+mcp-adr-analysis-server --test
 ```
 
----
+[Connect your client](./how-to-guides/installation-guide.md#mcp-client-configuration), restart it, then try this prompt.
 
-## ✨ Core Capabilities
+> Use discover_existing_adrs to find an accepted decision. Use review_existing_adrs to compare it with the code. Cite the files you checked and flag any claims you couldn't verify.
 
-🔄 **Drift Detection** — Validate ADR decisions against live code and infrastructure evidence. No other ADR tool does this.
+[Explore all guides](./how-to/index.md) · [Read the architecture overview](./explanation/architecture-overview.md)
 
-🛡️ **Content Safety** — Detect and mask secrets, PII, and sensitive content automatically before it reaches the LLM.
-
-🧠 **Decision Memory** — Session & tool-usage tracking with keyword-scored retrieval across conversations.
-
-🏗️ **Technology Detection** — Identify any tech stack and architectural patterns in your codebase.
-
-📋 **ADR Management** — Generate, suggest, and maintain Architectural Decision Records automatically.
-
-🔗 **Smart Code Linking** — Discovery of code files related to ADRs and decisions using tree-sitter AST analysis and ripgrep.
-
-🚀 **Deployment Readiness** — Zero-tolerance test validation with hard blocking before deploy.
-
----
-
-## 🎯 Who Is This For?
-
-### 👨‍💻 AI Assistant Users
-
-Use with **Claude Desktop**, **Cline**, **Cursor**, or **Windsurf** to enhance your AI coding workflow with architectural intelligence. No API key required — the server runs in CE-MCP mode by default, using your host LLM's existing context.
-
-### 🏢 Enterprise Architects
-
-Track architectural decisions with ADRs, detect drift before it causes production incidents, enforce content safety standards, and generate governance reports — all integrated into your existing toolchain.
-
-### 🛠️ Development Teams
-
-Integrate into CI/CD pipelines for automated ADR validation, deployment readiness checks, security scanning, and architectural compliance enforcement.
-
----
-
-## ⚡ Quick Start
-
-### 1. Install
-
-```bash
-npm install -g mcp-adr-analysis-server
-```
-
-### 2. Configure Your MCP Client
-
-No API key required. The server runs in **CE-MCP mode** by default — your host LLM executes the analysis using orchestration directives.
-
-```json
-{
-  "mcpServers": {
-    "adr-analysis": {
-      "command": "mcp-adr-analysis-server",
-      "env": {
-        "PROJECT_PATH": "/path/to/your/project"
-      }
-    }
-  }
-}
-```
-
-See the [Installation Guide](./how-to-guides/installation-guide.md) for detailed setup instructions, client-specific config locations, and troubleshooting.
-
----
-
-## 📚 Explore the Docs
-
-### [🎓 Tutorials](./tutorials/)
-
-Step-by-step guides to get you up and running — from first install to your first architectural analysis.
-
-### [🛠️ How-To Guides](./how-to/)
-
-Task-oriented recipes for specific goals: configuring clients, running analyses, managing ADRs, and integrating with CI/CD.
-
-### [📖 Reference](./reference/api-reference.md)
-
-Technical details on all 63 MCP tools, environment variables, configuration options, and the CE-MCP directive format.
-
-### [💡 Explanation](./explanation/)
-
-Deep dives into architectural concepts, design decisions, security philosophy, and how the server works under the hood.
+</div>

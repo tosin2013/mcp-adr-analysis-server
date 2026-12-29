@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [24]
       fail-fast: false
 
     steps:
@@ -77,7 +77,7 @@ jobs:
       # security update on, and the hard failure stays in force for every
       # human-authored PR, where the token is present and the upload works.
       - name: Upload coverage reports
-        if: matrix.node-version == '20' && github.actor != 'dependabot[bot]'
+        if: matrix.node-version == '24' && github.actor != 'dependabot[bot]'
         uses: codecov/codecov-action@v7
         with:
           files: ./coverage/lcov.info
@@ -104,7 +104,7 @@ jobs:
       # shipped in 2.6.13 and broke every AI path for npm consumers (#1409).
       # `npm run health` cannot: startup never loads those modules.
       - name: Verify the packaged artifact resolves at runtime
-        if: matrix.node-version == '20'
+        if: matrix.node-version == '24'
         run: bash scripts/verify-packaged-runtime.sh
 
       - name: Test MCP server health check

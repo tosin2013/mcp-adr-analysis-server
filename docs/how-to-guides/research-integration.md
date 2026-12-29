@@ -255,7 +255,7 @@ docs/research/
 
 ## 📚 Related Documentation
 
-- **[Perform Research Tool](../reference/generation-tools.md#perform-research)** - Tool reference
+- **[Perform Research Tool](../reference/api-reference.md#perform_research)** - Tool reference
 - **[Interactive ADR Planning](./interactive-adr-planning.md)** - ADR workflows
 - **Research Architecture** - System design <!-- Link removed: ../explanation/research-architecture.md does not exist -->
 

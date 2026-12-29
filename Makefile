@@ -21,7 +21,7 @@ help:
 # Check Node.js version compatibility
 check-node:
 	@echo "Checking Node.js version..."
-	@node -e "const v=process.version.slice(1).split('.').map(Number); if(v[0]<20) { console.error('❌ Node.js >=20.0.0 required, found:', process.version); process.exit(1); } else { console.log('✅ Node.js', process.version, 'is compatible'); }"
+	@node -e "const v=process.version.slice(1).split('.').map(Number); if(v[0]<24) { console.error('❌ Node.js >=24.0.0 required, found:', process.version); process.exit(1); } else { console.log('✅ Node.js', process.version, 'is compatible'); }"
 
 # Install dependencies (handles lock file sync issues)
 install: check-node
@@ -80,8 +80,8 @@ node-compat: build
 		console.log('Architecture:', process.arch); \
 		console.log(''); \
 		const v = process.version.slice(1).split('.').map(Number); \
-		if (v[0] < 20) { \
-			console.error('❌ Node.js >=20.0.0 required, found:', process.version); \
+		if (v[0] < 24) { \
+			console.error('❌ Node.js >=24.0.0 required, found:', process.version); \
 			process.exit(1); \
 		} \
 		console.log('✅ Node.js version compatible'); \

@@ -1,0 +1,866 @@
+[
+  {
+    "name": "analyze_adr_timeline",
+    "description": "Analyze ADR timeline with smart time tracking, adaptive thresholds, and actionable recommendations. Auto-detects project context (startup/growth/mature) and generates prioritized work queue based on staleness, implementation lag, and technical debt.",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "generateActions",
+      "thresholdProfile",
+      "autoDetectContext",
+      "includeContent",
+      "forceExtract"
+    ]
+  },
+  {
+    "name": "analyze_content_security",
+    "description": "Analyze content for sensitive information using AI-powered detection with optional memory integration for security pattern learning",
+    "required": [
+      "content"
+    ],
+    "optional": [
+      "contentType",
+      "userDefinedPatterns",
+      "enableMemoryIntegration",
+      "knowledgeEnhancement",
+      "enhancedMode"
+    ]
+  },
+  {
+    "name": "analyze_deployment_progress",
+    "description": "Analyze deployment progress and verify completion with outcome rules",
+    "required": [],
+    "optional": [
+      "analysisType",
+      "adrDirectory",
+      "todoPath",
+      "cicdLogs",
+      "pipelineConfig",
+      "deploymentTasks",
+      "outcomeRules",
+      "actualOutcomes",
+      "cicdStatus",
+      "environmentStatus"
+    ]
+  },
+  {
+    "name": "analyze_environment",
+    "description": "Analyze environment context and provide optimization recommendations with optional memory integration for environment snapshot tracking",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "analysisType",
+      "currentEnvironment",
+      "requirements",
+      "industryStandards",
+      "enableMemoryIntegration",
+      "enableTrendAnalysis"
+    ]
+  },
+  {
+    "name": "analyze_gaps",
+    "description": "Scan local codebase and compare with ADRs to detect bi-directional gaps. Finds: (1) ADR-to-code gaps: file references in ADRs that do not exist, (2) Code-to-ADR gaps: technologies in package.json and architectural patterns without ADR coverage. Reports gaps to ADR Aggregator for tracking.",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "reportToAggregator",
+      "includeDismissed",
+      "scanDirectories",
+      "includePatterns",
+      "excludePatterns"
+    ]
+  },
+  {
+    "name": "analyze_project_ecosystem",
+    "description": "Comprehensive recursive project ecosystem analysis with advanced prompting techniques (Knowledge Generation + Reflexion)",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "includePatterns",
+      "enhancedMode",
+      "knowledgeEnhancement",
+      "learningEnabled",
+      "technologyFocus",
+      "analysisDepth",
+      "includeEnvironment",
+      "recursiveDepth",
+      "analysisScope"
+    ]
+  },
+  {
+    "name": "apply_basic_content_masking",
+    "description": "Apply basic content masking (fallback when AI is not available)",
+    "required": [
+      "content"
+    ],
+    "optional": [
+      "maskingStrategy"
+    ]
+  },
+  {
+    "name": "bootstrap_validation_loop",
+    "description": "**GUIDED EXECUTION MODE**: This tool guides you through an interactive, step-by-step deployment validation workflow. It does NOT execute commands internally - instead, it tells YOU what commands to run and processes the results iteratively. **Workflow**: (1) First call with iteration=0: Detects platform (OpenShift/K8s/Docker), validates environment connection, and requests human approval for target platform. (2) Subsequent calls: After running each command and reporting back with output, the tool provides next steps. **Environment Validation**: Before deployment, the tool verifies connection to the target platform (e.g., `oc status` for OpenShift, `kubectl cluster-info` for K8s) and requires explicit human confirmation. **Validated Patterns Integration**: Automatically identifies base code repositories (e.g., validatedpatterns/common for OpenShift) and guides you to merge them into your project. **Deployment Cleanup**: Supports CI/CD-style workflows with deployment teardown/restart guidance. **Call this tool iteratively**, passing previous command output back each time.",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "targetEnvironment",
+      "maxIterations",
+      "autoFix",
+      "updateAdrsWithLearnings",
+      "currentIteration",
+      "previousExecutionOutput",
+      "previousExecutionSuccess",
+      "deploymentCleanupRequested",
+      "appSelector"
+    ]
+  },
+  {
+    "name": "compare_adr_progress",
+    "description": "Compare TODO.md progress against ADRs and current environment to validate implementation status",
+    "required": [],
+    "optional": [
+      "todoPath",
+      "adrDirectory",
+      "projectPath",
+      "environment",
+      "environmentConfig",
+      "validationType",
+      "includeFileChecks",
+      "includeRuleValidation",
+      "deepCodeAnalysis",
+      "functionalValidation",
+      "strictMode",
+      "environmentValidation"
+    ]
+  },
+  {
+    "name": "configure_custom_patterns",
+    "description": "Configure custom sensitive patterns for a project",
+    "required": [
+      "projectPath"
+    ],
+    "optional": [
+      "existingPatterns"
+    ]
+  },
+  {
+    "name": "configure_output_masking",
+    "description": "Configure content masking for all MCP outputs",
+    "required": [],
+    "optional": [
+      "enabled",
+      "strategy",
+      "customPatterns",
+      "action"
+    ]
+  },
+  {
+    "name": "create_research_template",
+    "description": "Create a research template file for documenting findings",
+    "required": [
+      "title"
+    ],
+    "optional": [
+      "category",
+      "researchPath"
+    ]
+  },
+  {
+    "name": "create_rule_set",
+    "description": "Create machine-readable rule set in JSON/YAML format",
+    "required": [
+      "name"
+    ],
+    "optional": [
+      "description",
+      "adrRules",
+      "patternRules",
+      "rules",
+      "outputFormat",
+      "author"
+    ]
+  },
+  {
+    "name": "deployment_readiness",
+    "description": "Comprehensive deployment readiness validation with test failure tracking, deployment history analysis, and hard blocking for unsafe deployments. Integrates with smart_git_push for deployment gating.",
+    "required": [
+      "operation"
+    ],
+    "optional": [
+      "projectPath",
+      "targetEnvironment",
+      "strictMode",
+      "allowMockCode",
+      "productionCodeThreshold",
+      "mockCodeMaxAllowed",
+      "maxTestFailures",
+      "requireTestCoverage",
+      "blockOnFailingTests",
+      "testSuiteRequired",
+      "maxRecentFailures",
+      "deploymentSuccessThreshold",
+      "blockOnRecentFailures",
+      "rollbackFrequencyThreshold",
+      "requireAdrCompliance",
+      "integrateTodoTasks",
+      "updateHealthScoring",
+      "triggerSmartGitPush",
+      "emergencyBypass",
+      "businessJustification",
+      "approvalRequired",
+      "enableMemoryIntegration",
+      "migrateExistingHistory"
+    ]
+  },
+  {
+    "name": "discover_existing_adrs",
+    "description": "Discover and catalog existing ADRs in the project",
+    "required": [],
+    "optional": [
+      "adrDirectory",
+      "includeContent"
+    ]
+  },
+  {
+    "name": "expand_analysis_section",
+    "description": "Retrieve full analysis content from tiered responses. Expand entire analysis or specific sections stored in memory. Use this when a tool returns a summary with an expandable ID.",
+    "required": [
+      "expandableId"
+    ],
+    "optional": [
+      "section",
+      "format"
+    ]
+  },
+  {
+    "name": "expand_memory",
+    "description": "Phase 3: Retrieve and expand stored content from a tiered response using its expandable ID",
+    "required": [
+      "expandableId"
+    ],
+    "optional": [
+      "section",
+      "includeContext"
+    ]
+  },
+  {
+    "name": "generate_adr_bootstrap",
+    "description": "Generate bootstrap.sh and validate_bootstrap.sh scripts to ensure deployed code follows ADR requirements. **CRITICAL**: Before generating scripts, use WebFetch to query the base code repository (e.g., https://github.com/validatedpatterns/common for OpenShift) and authoritative pattern documentation (e.g., https://play.validatedpatterns.io/). Merge the base repository code into your project and have bootstrap.sh call the pattern's scripts rather than generating everything from scratch. This ensures compliance with validated deployment patterns.",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "outputPath",
+      "scriptType",
+      "includeTests",
+      "includeDeployment",
+      "customValidations"
+    ]
+  },
+  {
+    "name": "generate_adr_from_decision",
+    "description": "Generate a complete ADR from decision data.",
+    "required": [
+      "decisionData"
+    ],
+    "optional": [
+      "templateFormat",
+      "existingAdrs",
+      "adrDirectory"
+    ]
+  },
+  {
+    "name": "generate_adr_todo",
+    "description": "Generate TODO.md from ADRs with comprehensive task breakdown. Decomposes each ADR into paired test+production tasks (TDD), links tasks to release milestones, and preserves manual edits via a bounded HTML-comment section. Re-runs are idempotent; tasks for deleted/superseded ADRs move to a Stale Tasks section.",
+    "required": [],
+    "optional": [
+      "adrDirectory",
+      "scope",
+      "projectPath",
+      "todoPath",
+      "phase",
+      "linkToMilestones",
+      "dryRun"
+    ]
+  },
+  {
+    "name": "generate_adrs_from_prd",
+    "description": "Generate Architectural Decision Records from a Product Requirements Document with advanced prompting techniques (APE + Knowledge Generation)",
+    "required": [
+      "prdPath"
+    ],
+    "optional": [
+      "outputDirectory",
+      "enhancedMode",
+      "promptOptimization",
+      "knowledgeEnhancement",
+      "prdType"
+    ]
+  },
+  {
+    "name": "generate_content_masking",
+    "description": "Generate masking instructions for detected sensitive content",
+    "required": [
+      "content",
+      "detectedItems"
+    ],
+    "optional": [
+      "maskingStrategy"
+    ]
+  },
+  {
+    "name": "generate_deployment_guidance",
+    "description": "Generate deployment guidance and instructions from ADRs with environment-specific configurations",
+    "required": [],
+    "optional": [
+      "adrDirectory",
+      "environment",
+      "format",
+      "projectPath",
+      "includeScripts",
+      "includeConfigs",
+      "includeValidation",
+      "technologyFilter",
+      "customRequirements",
+      "includeRollback",
+      "generateFiles"
+    ]
+  },
+  {
+    "name": "generate_research_questions",
+    "description": "Generate context-aware research questions and create research tracking system",
+    "required": [],
+    "optional": [
+      "analysisType",
+      "researchContext",
+      "problems",
+      "knowledgeGraph",
+      "relevantKnowledge",
+      "researchQuestions",
+      "currentProgress",
+      "projectPath",
+      "adrDirectory"
+    ]
+  },
+  {
+    "name": "generate_rules",
+    "description": "Generate architectural rules from ADRs and code patterns",
+    "required": [],
+    "optional": [
+      "source",
+      "adrDirectory",
+      "projectPath",
+      "existingRules",
+      "outputFormat"
+    ]
+  },
+  {
+    "name": "get_adr_context",
+    "description": "Fetch ADR context from ADR Aggregator including summaries, diagrams, timeline data, and code links. Useful for getting a consolidated view of architectural decisions.",
+    "required": [],
+    "optional": [
+      "include_diagrams",
+      "include_timeline",
+      "include_code_links",
+      "include_research",
+      "staleness_filter",
+      "graph_depth",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "get_adr_diagrams",
+    "description": "Get Mermaid diagrams for ADRs from ADR Aggregator. Includes workflow, relationship, and impact diagrams. Requires Pro+ tier.",
+    "required": [],
+    "optional": [
+      "adr_path",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "get_adr_priorities",
+    "description": "Get ADR priorities for roadmap and backlog planning from ADR Aggregator. Returns prioritized ADRs with scores, dependencies, blockers, implementation status, and gap counts.",
+    "required": [],
+    "optional": [
+      "include_ai",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "get_adr_templates",
+    "description": "Get domain-specific ADR templates and anti-patterns from ADR Aggregator. Includes best practices for web applications, microservices, APIs, and more. No authentication required.",
+    "required": [],
+    "optional": [
+      "domain"
+    ]
+  },
+  {
+    "name": "get_architectural_context",
+    "description": "Get detailed architectural context for specific files or the entire project, automatically sets up ADR infrastructure if missing, and provides outcome-focused workflow for project success",
+    "required": [],
+    "optional": [
+      "filePath",
+      "includeCompliance"
+    ]
+  },
+  {
+    "name": "get_conversation_snapshot",
+    "description": "Phase 3: Get current conversation context snapshot for resumption or analysis",
+    "required": [],
+    "optional": [
+      "recentTurnCount"
+    ]
+  },
+  {
+    "name": "get_development_guidance",
+    "description": "Get comprehensive development guidance that translates architectural decisions and workflow recommendations into specific coding tasks, implementation patterns, and development roadmap",
+    "required": [
+      "developmentPhase"
+    ],
+    "optional": [
+      "adrsToImplement",
+      "technologyStack",
+      "currentProgress",
+      "teamContext",
+      "timeline",
+      "focusAreas"
+    ]
+  },
+  {
+    "name": "get_gaps",
+    "description": "Get current code gaps from ADR Aggregator. Returns gaps with their status (open, dismissed, resolved) for tracking and management.",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "includeDismissed",
+      "includeResolved"
+    ]
+  },
+  {
+    "name": "get_knowledge_graph",
+    "description": "Get cross-repository knowledge graph from ADR Aggregator with analytics and insights. Visualize ADR relationships across repositories. Requires Team tier.",
+    "required": [],
+    "optional": [
+      "scope",
+      "include_analytics",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "get_memory_stats",
+    "description": "Phase 3: Get statistics about stored conversation memory",
+    "required": [],
+    "optional": []
+  },
+  {
+    "name": "get_server_context",
+    "description": "Generate a comprehensive context file showing the server's current state, memory, and capabilities. Creates .mcp-server-context.md that can be @ referenced in conversations for instant LLM awareness",
+    "required": [],
+    "optional": [
+      "writeToFile",
+      "outputPath",
+      "includeDetailed",
+      "maxRecentItems"
+    ]
+  },
+  {
+    "name": "get_staleness_report",
+    "description": "Get ADR staleness report from ADR Aggregator with review compliance metrics. Identifies stale ADRs that need attention and provides governance insights.",
+    "required": [],
+    "optional": [
+      "threshold",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "get_workflow_guidance",
+    "description": "Get intelligent workflow guidance and tool recommendations based on your goals and project context to achieve expected outcomes efficiently",
+    "required": [
+      "goal",
+      "projectContext"
+    ],
+    "optional": [
+      "availableAssets",
+      "timeframe",
+      "primaryConcerns"
+    ]
+  },
+  {
+    "name": "incorporate_research",
+    "description": "Incorporate research findings into architectural decisions",
+    "required": [],
+    "optional": [
+      "researchPath",
+      "adrDirectory",
+      "analysisType",
+      "existingTopics",
+      "researchTopics",
+      "adrId",
+      "updateType",
+      "researchFindings"
+    ]
+  },
+  {
+    "name": "interactive_adr_planning",
+    "description": "Interactive guided ADR planning and creation tool - walks users through structured decision-making process with research integration, option evaluation, and automatic ADR generation.",
+    "required": [
+      "operation",
+      "projectPath"
+    ],
+    "optional": [
+      "sessionId",
+      "input",
+      "autoResearch",
+      "generateTodos"
+    ]
+  },
+  {
+    "name": "manage_cache",
+    "description": "Manage MCP resource cache (clear, stats, cleanup)",
+    "required": [
+      "action"
+    ],
+    "optional": [
+      "key"
+    ]
+  },
+  {
+    "name": "mcp_planning",
+    "description": "Enhanced project planning and workflow management tool - phase-based project management, team resource allocation, progress tracking, risk analysis, and executive reporting",
+    "required": [
+      "operation",
+      "projectPath"
+    ],
+    "optional": [
+      "projectName",
+      "description",
+      "phases",
+      "team",
+      "importFromAdrs",
+      "importFromTodos",
+      "action",
+      "phaseId",
+      "phaseData",
+      "targetStatus",
+      "reportType",
+      "timeframe",
+      "includeVisuals",
+      "updateTaskProgress",
+      "memberId",
+      "memberData",
+      "allocationData",
+      "analysisType",
+      "includeAdrRisks",
+      "includeDependencyRisks",
+      "includeResourceRisks",
+      "generateMitigation",
+      "format",
+      "includeCharts"
+    ]
+  },
+  {
+    "name": "memory_loading",
+    "description": "Advanced memory loading tool for the memory-centric architecture. Query, explore, and manage memory entities and relationships. Load ADRs into memory system and perform intelligent queries.",
+    "required": [],
+    "optional": [
+      "action",
+      "query",
+      "entityId",
+      "maxDepth",
+      "forceReload"
+    ]
+  },
+  {
+    "name": "perform_research",
+    "description": "Perform research using cascading sources: project files → session/tool-usage tracker → environment resources → web search (fallback)",
+    "required": [
+      "question"
+    ],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "researchDirectory",
+      "confidenceThreshold",
+      "performWebSearch"
+    ]
+  },
+  {
+    "name": "query_conversation_history",
+    "description": "Phase 3: Search and retrieve conversation sessions based on filters",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "dateRange",
+      "toolsUsed",
+      "keyword",
+      "limit"
+    ]
+  },
+  {
+    "name": "release_tracking",
+    "description": "Track releases mapped to ADR decisions. Generates changelogs, manages milestones, compares releases, and assesses release readiness. Supports greenfield and brownfield projects. Writes CHANGELOG.md, creates GitHub Releases and Milestones.",
+    "required": [
+      "operation"
+    ],
+    "optional": [
+      "projectPath",
+      "version",
+      "compareFrom",
+      "compareTo",
+      "format",
+      "includeAdrLinks",
+      "includeCommitHashes",
+      "groupByAdr",
+      "writeToFile",
+      "includeReadiness",
+      "includeTimeline",
+      "milestoneTitle",
+      "milestoneDescription",
+      "milestoneDueDate",
+      "createGithubRelease",
+      "syncGithubMilestones",
+      "updateTodo",
+      "localOnly",
+      "writeReleasePlan",
+      "releasePlanPath"
+    ]
+  },
+  {
+    "name": "request_action_confirmation",
+    "description": "Request confirmation before applying research-based changes",
+    "required": [
+      "action",
+      "details"
+    ],
+    "optional": [
+      "impact"
+    ]
+  },
+  {
+    "name": "review_existing_adrs",
+    "description": "Review existing ADRs against actual code implementation with cloud/DevOps expertise.",
+    "required": [],
+    "optional": [
+      "adrDirectory",
+      "projectPath",
+      "specificAdr",
+      "analysisDepth",
+      "includeTreeSitter",
+      "generateUpdatePlan"
+    ]
+  },
+  {
+    "name": "search_codebase",
+    "description": "Atomic tool for searching codebase files based on query patterns. Returns raw file matches with relevance scores. Extracted from ResearchOrchestrator per ADR-018.",
+    "required": [
+      "query"
+    ],
+    "optional": [
+      "projectPath",
+      "scope",
+      "includeContent",
+      "maxFiles",
+      "enableTreeSitter",
+      "relevanceThreshold"
+    ]
+  },
+  {
+    "name": "set_project_path",
+    "description": "Dynamically set the active project path for the current session. Call this at the start of a session to switch between projects without restarting the server or modifying environment variables. All subsequent tool calls will use this path as the default.",
+    "required": [
+      "path"
+    ],
+    "optional": [
+      "validatePath"
+    ]
+  },
+  {
+    "name": "smart_git_push",
+    "description": "AI-driven security-focused git push with credential detection, file filtering, and deployment metrics tracking. Tests should be run by calling AI and results provided.",
+    "required": [],
+    "optional": [
+      "branch",
+      "message",
+      "testResults",
+      "skipSecurity",
+      "dryRun",
+      "projectPath",
+      "forceUnsafe"
+    ]
+  },
+  {
+    "name": "smart_score",
+    "description": "Central coordination for project health scoring system - recalculate, sync, diagnose, optimize, and reset scores across all MCP tools",
+    "required": [
+      "operation",
+      "projectPath"
+    ],
+    "optional": [
+      "components",
+      "forceUpdate",
+      "updateSources",
+      "todoPath",
+      "triggerTools",
+      "rebalanceWeights",
+      "includeHistory",
+      "checkDataFreshness",
+      "suggestImprovements",
+      "analysisMode",
+      "customWeights",
+      "previewOnly",
+      "component",
+      "preserveHistory",
+      "recalculateAfterReset",
+      "intentId"
+    ]
+  },
+  {
+    "name": "suggest_adrs",
+    "description": "Suggest architectural decisions with advanced prompting techniques (Knowledge Generation + Reflexion).",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "analysisType",
+      "beforeCode",
+      "afterCode",
+      "changeDescription",
+      "commitMessages",
+      "existingAdrs",
+      "enhancedMode",
+      "learningEnabled",
+      "knowledgeEnhancement",
+      "conversationContext"
+    ]
+  },
+  {
+    "name": "sync_to_aggregator",
+    "description": "Sync ADRs to ADR Aggregator platform (https://adraggregator.com) for centralized tracking, visualization, and team collaboration. Supports incremental and full sync modes with optional metadata.",
+    "required": [],
+    "optional": [
+      "full_sync",
+      "include_metadata",
+      "include_diagrams",
+      "include_timeline",
+      "include_security_scan",
+      "include_code_links",
+      "adr_paths",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "tool_chain_orchestrator",
+    "description": "AI-powered dynamic tool sequencing - intelligently analyze user requests and generate structured tool execution plans",
+    "required": [
+      "userRequest"
+    ],
+    "optional": [
+      "availableTools",
+      "executionMode",
+      "maxSteps",
+      "allowParallel",
+      "contextHints"
+    ]
+  },
+  {
+    "name": "troubleshoot_guided_workflow",
+    "description": "Structured failure analysis and test plan generation with memory integration for troubleshooting session tracking and intelligent ADR/research suggestion capabilities - provide JSON failure info to get specific test commands",
+    "required": [
+      "operation"
+    ],
+    "optional": [
+      "failure",
+      "projectPath",
+      "adrDirectory",
+      "todoPath",
+      "enableMemoryIntegration",
+      "enablePatternRecognition",
+      "enableAdrSuggestion",
+      "enableResearchGeneration"
+    ]
+  },
+  {
+    "name": "update_implementation_status",
+    "description": "Update the implementation status of synced ADRs directly from the IDE. Supports statuses: not_started, in_progress, implemented, deprecated, blocked. Requires Pro+ tier.",
+    "required": [
+      "updates"
+    ],
+    "optional": [
+      "projectPath"
+    ]
+  },
+  {
+    "name": "update_knowledge",
+    "description": "ADR-018: Simple CRUD operations for project session state. Not a graph database — keyword retrieval over local JSON snapshots. Add/remove entities (intents, ADRs, tools, code) and relationships. Use knowledge://graph resource to read current state (zero token cost).",
+    "required": [
+      "operation"
+    ],
+    "optional": [
+      "entity",
+      "entityType",
+      "relationship",
+      "source",
+      "target",
+      "metadata"
+    ]
+  },
+  {
+    "name": "validate_adr",
+    "description": "Validate an existing ADR against actual infrastructure reality using research-driven analysis.",
+    "required": [
+      "adrPath"
+    ],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "includeEnvironmentCheck",
+      "confidenceThreshold"
+    ]
+  },
+  {
+    "name": "validate_adr_compliance",
+    "description": "Validate ADR compliance against implementation via ADR Aggregator. Checks that code actually implements documented decisions. Requires Pro+ tier.",
+    "required": [],
+    "optional": [
+      "adr_paths",
+      "validation_type",
+      "projectPath"
+    ]
+  },
+  {
+    "name": "validate_all_adrs",
+    "description": "Validate all ADRs in a directory against actual infrastructure reality",
+    "required": [],
+    "optional": [
+      "projectPath",
+      "adrDirectory",
+      "includeEnvironmentCheck",
+      "minConfidence"
+    ]
+  },
+  {
+    "name": "validate_content_masking",
+    "description": "Validate that content masking was applied correctly",
+    "required": [
+      "originalContent",
+      "maskedContent"
+    ],
+    "optional": []
+  },
+  {
+    "name": "validate_rules",
+    "description": "Validate code against architectural rules",
+    "required": [
+      "rules"
+    ],
+    "optional": [
+      "filePath",
+      "fileContent",
+      "fileName",
+      "validationType",
+      "reportFormat"
+    ]
+  }
+]

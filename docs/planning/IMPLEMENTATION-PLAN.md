@@ -497,21 +497,21 @@ From ADR-014, key refactoring targets:
 
 ### Core ADRs
 
-- [ADR-014: CE-MCP Architecture](./adrs/adr-014-ce-mcp-architecture.md) - Primary architecture for this implementation
-- [ADR-001: MCP Protocol Implementation](./adrs/adr-001-mcp-protocol-implementation-strategy.md) - Foundation protocol (evolved by ADR-014)
-- [ADR-002: AI Integration Strategy](./adrs/adr-002-ai-integration-and-advanced-prompting-strategy.md) - AI patterns (evolved by ADR-014)
+- [ADR-014: CE-MCP Architecture](../adrs/adr-014-ce-mcp-architecture.md) - Primary architecture for this implementation
+- [ADR-001: MCP Protocol Implementation](../adrs/adr-001-mcp-protocol-implementation-strategy.md) - Foundation protocol (evolved by ADR-014)
+- [ADR-002: AI Integration Strategy](../adrs/adr-002-ai-integration-and-advanced-prompting-strategy.md) - AI patterns (evolved by ADR-014)
 
 ### Supporting ADRs
 
-- [ADR-010: Bootstrap Deployment Architecture](./adrs/adr-010-bootstrap-deployment-architecture.md) - Deployment automation
-- [ADR-015: APE Optimization Strategy](./adrs/adr-015-ape-optimization-strategy.md) - Prompt optimization
-- [ADR-018: Atomic Tools Architecture](./adrs/adr-018-atomic-tools-architecture.md) - DI pattern for tools
-- [ADR-020: MCP Tasks Integration Strategy](./adrs/adr-020-mcp-tasks-integration-strategy.md) - Long-running operations
+- [ADR-010: Bootstrap Deployment Architecture](../adrs/adr-010-bootstrap-deployment-architecture.md) - Deployment automation
+- [ADR-015: APE Optimization Strategy](../adrs/adr-015-ape-optimization-strategy.md) - Prompt optimization
+- [ADR-018: Atomic Tools Architecture](../adrs/adr-018-atomic-tools-architecture.md) - DI pattern for tools
+- [ADR-020: MCP Tasks Integration Strategy](../adrs/adr-020-mcp-tasks-integration-strategy.md) - Long-running operations
 
 ### Testing ADRs
 
-- [ADR-005: Testing and Quality Assurance Strategy](./adrs/adr-005-testing-and-quality-assurance-strategy.md) - Test infrastructure
-- [ADR-019: Vitest Migration](./adrs/adr-019-vitest-migration.md) - Test framework migration
+- [ADR-005: Testing and Quality Assurance Strategy](../adrs/adr-005-testing-and-quality-assurance-strategy.md) - Test infrastructure
+- [ADR-019: Vitest Migration](../adrs/adr-019-vitest-migration.md) - Test framework migration
 
 ---
 

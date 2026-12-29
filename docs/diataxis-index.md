@@ -10,7 +10,7 @@ Welcome to the **MCP ADR Analysis Server** documentation. This documentation fol
 
 ### New to the project?
 
-1. Read [What is MCP?](../README.md#what-is-mcp) in the README
+1. Read [What is MCP?](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/README.md#what-is-mcp) in the README
 2. Follow the [First Steps tutorial](./tutorials/01-first-steps.md)
 3. Browse the [API Reference](./reference/api-reference.md)
 
@@ -201,11 +201,11 @@ Conceptual discussions that clarify the architecture and design decisions.
 
 | Document | Description |
 |----------|-------------|
-| [DESIGN_DOC.md](../DESIGN_DOC.md) | Software Design Document (arc42) |
+| [DESIGN_DOC.md](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/DESIGN_DOC.md) | Software Design Document (arc42) |
 | [ADRs](./adrs/) | Architectural Decision Records (24 decisions) |
-| [CHANGELOG](../CHANGELOG.md) | Release history |
-| [RELEASES](../RELEASES.md) | Release policy and pipeline |
-| [SECURITY](../SECURITY.md) | Security policy and vulnerability reporting |
+| [CHANGELOG](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/CHANGELOG.md) | Release history |
+| [RELEASES](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/RELEASES.md) | Release policy and pipeline |
+| [SECURITY](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/SECURITY.md) | Security policy and vulnerability reporting |
 
 ---
 
@@ -224,4 +224,4 @@ The [Diataxis framework](https://diataxis.fr/) organizes documentation by user i
 
 ## Contributing to documentation
 
-Found an issue or want to improve the docs? See the [Contributing Guide](../CONTRIBUTING.md).
+Found an issue or want to improve the docs? See the [Contributing Guide](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/CONTRIBUTING.md).

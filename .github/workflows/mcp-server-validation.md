@@ -1,6 +1,6 @@
 ---
 name: 'MCP Server Validation'
-description: 'Validates MCP server initialization, tool registration, protocol compliance, and Node 20/22 matrix testing'
+description: 'Validates MCP server initialization, tool registration, protocol compliance, and Node 24 compatibility'
 on:
   pull_request:
     paths:
@@ -38,7 +38,7 @@ You validate the MCP server's core functionality: initialization, tool registrat
 
 The **mcp-adr-analysis-server** exposes 73 tools via `@modelcontextprotocol/sdk`. The server must:
 
-- Initialize correctly on both Node.js 20 and 22
+- Initialize correctly on Node.js 24
 - Register all 73 tools in both ListTools and CallTool handlers
 - Comply with the MCP protocol (JSON-RPC over stdio)
 - Pass health checks (`npm run health`)
@@ -120,7 +120,7 @@ Read `src/index.ts` and count the tools registered in the `ListToolsRequestSchem
 
 ### Step 6: Node Version Compatibility
 
-Note: The copilot-setup-steps.yml runs on Node 20. If there are known Node 22 compatibility issues, document them.
+Use Node.js 24, matching copilot-setup-steps.yml. Record the exact runtime version in the report.
 
 ## On Failure
 

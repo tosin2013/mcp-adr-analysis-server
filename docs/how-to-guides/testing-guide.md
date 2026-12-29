@@ -19,7 +19,7 @@
 
 ---
 
-## 🎯 Testing Overview
+## Testing Overview
 
 The MCP ADR Analysis Server has a comprehensive test suite with **1,739 passing tests** across **70+ test files**, achieving **100% test success rate**. Our testing strategy follows methodological pragmatism principles with systematic verification and explicit acknowledgment of test coverage.
 
@@ -41,7 +41,7 @@ The MCP ADR Analysis Server has a comprehensive test suite with **1,739 passing 
 
 ---
 
-## 📁 Test Suite Structure
+## Test Suite Structure
 
 ### Core Test Categories
 
@@ -122,7 +122,7 @@ tests/
 
 ---
 
-## 🚀 Running Tests
+## Running Tests
 
 ### Basic Test Commands
 
@@ -183,7 +183,7 @@ make clean test
 
 ---
 
-## 🎨 Test Categories
+## Test Categories
 
 ### 1. Unit Tests
 
@@ -299,7 +299,7 @@ describe('Memory Performance', () => {
 
 ---
 
-## ✍️ Writing New Tests
+## Writing New Tests
 
 ### Test File Template
 
@@ -407,7 +407,7 @@ it('should handle async operations', async () => {
 
 ---
 
-## 🔄 CI/CD Integration
+## CI/CD Integration
 
 ### GitHub Actions Workflow
 
@@ -429,7 +429,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - run: npm ci
       - run: npm test
       - run: npm run test:coverage
@@ -456,7 +456,7 @@ npm run build
 
 ---
 
-## 🔧 Troubleshooting Tests
+## Troubleshooting Tests
 
 ### Common Test Issues
 
@@ -515,7 +515,7 @@ npm test -- --reporter=verbose
 
 ---
 
-## ⚡ Performance Testing
+## Performance Testing
 
 ### Performance Test Categories
 

@@ -1,24 +1,22 @@
----
-title: How to
-description: Task-oriented guides for specific goals
----
+# Guides
 
-# How to
+## Connect a project
 
-Task-oriented guides for specific goals
+- [Install the server and verify the connection](../how-to-guides/installation-guide.md)
+- [Configure your MCP client](../reference/mcp-client-config.md)
+- [Troubleshoot a connection](../how-to-guides/troubleshooting.md)
 
-## Available Guides
+## Review decisions
 
-This section contains how-to documentation following the Diataxis framework.
+- [Find ADRs in an existing project](../how-to-guides/work-with-existing-adrs.md)
+- [Plan an ADR with your assistant](../how-to-guides/interactive-adr-planning.md)
+- [Draft decisions from product requirements](../how-to-guides/generate-adrs-from-prd.md)
 
-**How-To Guides** are task-oriented and help users accomplish specific goals:
+## Prepare a release
 
-- Solve specific problems
-- Assume some knowledge and experience
-- Provide a series of steps
-- Focus on results
+- [Review sensitive content](../how-to-guides/security-analysis.md)
+- [Add checks to CI](../how-to-guides/cicd-integration.md)
+- [Check deployment readiness](../how-to-guides/deployment-readiness.md)
+- [Deploy the server](./deploy-to-production.md)
 
-## Contents
-
-- [Deploy MCP ADR Analysis Server to Production](./deploy-to-production.md)
-- [How-To Guides Index](../how-to-guides/index.md)
+[All how-to guides](../how-to-guides/index.md)

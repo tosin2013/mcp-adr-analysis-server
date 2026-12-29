@@ -1,24 +1,8 @@
----
-title: Explanation
-description: Understanding-oriented conceptual discussions
----
+# Concepts
 
-# Explanation
+Start with [MCP concepts](./mcp-concepts.md) to understand how the client and server communicate. For the reasoning behind the design, read the [architecture decisions](../adrs/README.md).
 
-Understanding-oriented conceptual discussions
-
-## Available Guides
-
-This section contains explanation documentation following the Diataxis framework.
-
-**Explanation** documentation is understanding-oriented:
-
-- Clarify and illuminate a topic
-- Provide context and background
-- Discuss alternatives and opinions
-- Focus on understanding, not instruction
-
-## Contents
+## Explore the system
 
 - [Architecture Overview](./architecture-overview.md)
 - [MCP Concepts](./mcp-concepts.md)

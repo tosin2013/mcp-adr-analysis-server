@@ -15,11 +15,11 @@
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- **Node.js**: ≥20.0.0
+- **Node.js**: ≥24.0.0
 - **npm**: ≥9.0.0
 - **Memory**: ≥1GB available RAM
 - **Disk**: ≥1GB free space
@@ -52,7 +52,7 @@ npm run test tests/smoke.test.ts
 
 ---
 
-## 🏗️ Testing Architecture
+## Testing Architecture
 
 ### Core Components
 
@@ -83,7 +83,7 @@ tests/
 
 ---
 
-## 🎯 Test Types & Categories
+## Test Types & Categories
 
 ### 1. Unit Tests (`tests/tools/`, `tests/utils/`)
 
@@ -147,7 +147,7 @@ describe('Memory Performance', () => {
 
 ---
 
-## 🏃‍♂️ Running Tests
+## Running Tests
 
 ### Basic Commands
 
@@ -204,7 +204,7 @@ npm run test:watch -- --testPathPattern=tools
 
 ---
 
-## ✍️ Writing Tests
+## Writing Tests
 
 ### Test File Structure
 
@@ -296,7 +296,7 @@ const tempDir = await testInfrastructure.createTempDirectory();
 
 ---
 
-## 🎯 Testing Best Practices
+## Testing Best Practices
 
 ### 1. Test Organization
 
@@ -360,7 +360,7 @@ it('should complete within reasonable time', async () => {
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -429,13 +429,13 @@ npm run test:performance -- --verbose
 
 ---
 
-## 🚀 CI/CD Integration
+## CI/CD Integration
 
 ### GitHub Actions Configuration
 
 The project includes automated testing in CI with:
 
-- **Multiple Node.js versions** (20.x, 22.x)
+- **Node.js 24.x**
 - **Cross-platform testing** (Ubuntu, macOS, Windows)
 - **Coverage reporting** with threshold enforcement
 - **Performance regression detection**
@@ -523,7 +523,7 @@ open coverage/lcov-report/index.html
 - **[Vitest Documentation](https://vitest.dev/guide/)**
 - **[TypeScript Testing Guide](https://typescript-eslint.io/./linting/troubleshooting/)**
 - **[MCP Protocol Testing](https://modelcontextprotocol.io/./testing)**
-- **[Server Architecture](../explanation/server-architecture.md)**
+- **[Server Architecture](./explanation/server-architecture.md)**
 - **[Contributing Guide](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/CONTRIBUTING.md)**
 
 ---

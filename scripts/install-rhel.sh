@@ -25,11 +25,15 @@ echo "📋 Detected: $RHEL_VERSION"
 if ! command -v node >/dev/null 2>&1; then
     echo "❌ Node.js is not installed"
     echo "Install Node.js first:"
-    echo "  sudo dnf module install nodejs:20/common"
+    echo "  Install Node.js 24 or later from https://nodejs.org/"
     exit 1
 fi
 
 NODE_VERSION=$(node --version)
+if (( $(node -p 'process.versions.node.split(".")[0]') < 24 )); then
+    echo "Node.js 24 or later is required. Found $NODE_VERSION"
+    exit 1
+fi
 echo "✅ Node.js: $NODE_VERSION"
 
 # Check npm version

@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install MCP ADR Analysis Server
@@ -66,7 +66,7 @@ stages:
 
 adr-validation:
   stage: validate
-  image: node:18
+  image: node:24
   before_script:
     - npm install -g mcp-adr-analysis-server
   script:

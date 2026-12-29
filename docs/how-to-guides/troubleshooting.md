@@ -111,7 +111,7 @@ After installing a client, add the server to its MCP configuration (see [Quick S
 ### Step 1: Verify Installation
 
 ```bash
-# Check Node.js version (should be ≥20.0.0)
+# Check Node.js version (should be ≥24.0.0)
 node --version
 
 # Check server installation
@@ -124,7 +124,7 @@ mcp-adr-analysis-server --test
 
 **Expected outputs**:
 
-- Node.js: `v20.x.x` or higher
+- Node.js: `v24.x.x` or higher
 - Server version: `MCP ADR Analysis Server v2.14.12` (or current version)
 - Test: `✅ Server health check passed`
 
@@ -607,7 +607,7 @@ mcp-adr-analysis-server --test
 ### Best Practices
 
 1. **Always use absolute paths** in configuration
-2. **Keep Node.js updated** (≥20.0.0)
+2. **Keep Node.js updated** (≥24.0.0)
 3. **Monitor disk space** (cache can grow large)
 4. **Backup ADRs regularly** (they're valuable documentation!)
 

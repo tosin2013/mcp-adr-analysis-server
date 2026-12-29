@@ -13,8 +13,8 @@
 2. [Resource APIs (20)](#resource-apis)
 3. [Tool APIs (27)](#tool-apis)
 4. [Common Patterns](#common-patterns)
-5. [Error Handling](#error-handling)
-6. [Query Parameters](#query-parameters)
+5. [Error Handling](#1-error-handling)
+6. [Query Parameters](#3-query-parameter-patterns)
 7. [Best Practices](#best-practices)
 8. [Examples by Use Case](#examples-by-use-case)
 

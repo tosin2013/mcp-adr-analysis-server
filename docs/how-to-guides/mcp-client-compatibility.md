@@ -252,7 +252,7 @@ You should see 63 tools including `analyze_project_ecosystem`, `suggest_adrs`, `
 ### **"Server not found" or "Unknown tool"**
 
 ```bash
-# Verify Node.js is installed (≥20.0.0)
+# Verify Node.js is installed (≥24.0.0)
 node --version
 npx --version
 ```
@@ -270,7 +270,7 @@ Use an absolute path for `PROJECT_PATH`:
 
 ### **"Command not found: npx"**
 
-Install Node.js ≥20.0.0, which includes npx.
+Install Node.js ≥24.0.0, which includes npx.
 
 ---
 

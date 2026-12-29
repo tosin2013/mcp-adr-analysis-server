@@ -57,7 +57,7 @@ export default defineConfig({
       },
     },
 
-    // Pool configuration for Vitest 4.x (threads is now default)
+    // Run tests in worker threads
     pool: 'threads',
 
     // Isolate tests for reliability
@@ -70,11 +70,6 @@ export default defineConfig({
     // Both files are needed: vitest.setup.ts for Vitest-specific setup,
     // setup.ts for custom matchers and test infrastructure
     setupFiles: ['./tests/vitest.setup.ts', './tests/setup.ts'],
-  },
-
-  // ESBuild configuration for TypeScript
-  esbuild: {
-    target: 'node22',
   },
 
   // Resolve configuration

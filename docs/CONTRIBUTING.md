@@ -4,7 +4,7 @@ Thank you for your interest in contributing! This document provides comprehensiv
 
 ## Prerequisites
 
-- Node.js ≥20.0.0
+- Node.js ≥24.0.0
 - npm ≥9.0.0
 - Git with pre-commit hooks enabled
 - Editor with EditorConfig, ESLint, and Prettier support

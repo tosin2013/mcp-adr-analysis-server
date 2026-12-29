@@ -1,10 +1,6 @@
-# Project Name
+# Library README template
 
-> One-line description of what this library does
-
-[![Build Status][build-badge]][build-link]
-[![npm version][npm-badge]][npm-link]
-[![License][license-badge]][license-link]
+Use this outline for a new library. Replace the sample package name, description and examples before publishing.
 
 ## TL;DR
 
@@ -67,11 +63,6 @@ We welcome contributions! Please see [CONTRIBUTING.md](https://github.com/tosin2
 
 ## License
 
-MIT License - see [../LICENSE](../LICENSE) file for details.
+MIT License - see [LICENSE][license-link] file for details.
 
-[build-badge]: https://github.com/username/repo/workflows/CI/badge.svg
-[build-link]: https://github.com/username/repo/actions
-[npm-badge]: https://img.shields.io/npm/v/package-name.svg
-[npm-link]: https://www.npmjs.com/package/package-name
-[license-badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license-link]: ../LICENSE
+[license-link]: https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/LICENSE

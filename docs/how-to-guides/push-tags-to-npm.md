@@ -162,4 +162,4 @@ npm publish
 
 - [NPM Publishing Guide](./deploy-your-own-server.md)
 - [Version Management](../../docs/VERSION_MANAGEMENT.md)
-- [Release Process](../../.github/AUTO-RELEASE-GUIDE.md)
+- [Release Process](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/.github/AUTO-RELEASE-GUIDE.md)

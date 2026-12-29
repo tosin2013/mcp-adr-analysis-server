@@ -392,7 +392,7 @@ mcp-adr-analysis-server --version
 
 | Issue                | Symptom                  | Solution                                                          |
 | -------------------- | ------------------------ | ----------------------------------------------------------------- |
-| Server not found     | "Unknown tool" errors    | Ensure Node.js ≥20.0.0 is installed: `node --version`            |
+| Server not found     | "Unknown tool" errors    | Ensure Node.js ≥24.0.0 is installed: `node --version`            |
 | Permission denied    | File access errors       | Use absolute paths, check permissions                             |
 | Slow performance     | Long response times      | Enable caching: `AI_CACHE_ENABLED=true`                           |
 

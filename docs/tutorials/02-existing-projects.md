@@ -128,7 +128,7 @@ Before running deep analysis, use **research-driven tools** to query your live e
 
 ### Technology Stack
 
-- **Backend**: Node.js 20.x with Express.js 4.18.x
+- **Backend**: Node.js 24.x with Express.js 4.18.x
 - **Database**: PostgreSQL 15.x (found in docker-compose.yml)
 - **Frontend**: React 18.x with TypeScript
 - **Container Orchestration**: Docker Compose (local), Kubernetes (production)

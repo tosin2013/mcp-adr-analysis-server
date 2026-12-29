@@ -119,7 +119,7 @@ mcp-adr analyze_code_patterns --project-path /path/to/project
 
 - Check the [troubleshooting guide](./troubleshooting.md)
 - Review [API reference](../reference/api-reference.md)
-- Consult [developer guidance](../notes/DEVELOPER_GUIDANCE.md)
+- Consult [developer guidance](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/docs/notes/DEVELOPER_GUIDANCE.md)
 
 ## Next Steps
 
@@ -130,7 +130,7 @@ mcp-adr analyze_code_patterns --project-path /path/to/project
 
 ## Related Documentation
 
-- [Research-Driven Architecture](../notes/RESEARCH-DRIVEN-ARCHITECTURE.md)
-- [Developer Guidance](../notes/DEVELOPER_GUIDANCE.md)
-- [User Guidance](../notes/USER_GUIDANCE.md)
+- [Research-Driven Architecture](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/docs/notes/RESEARCH-DRIVEN-ARCHITECTURE.md)
+- [Developer Guidance](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/docs/notes/DEVELOPER_GUIDANCE.md)
+- [User Guidance](https://github.com/tosin2013/mcp-adr-analysis-server/blob/main/docs/notes/USER_GUIDANCE.md)
 - [Testing Guide](../TESTING_GUIDE.md)

@@ -6,7 +6,7 @@
   "main": "dist/src/index.js",
   "type": "module",
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=24.0.0",
     "npm": ">=9.0.0"
   },
   "scripts": {
@@ -39,7 +39,7 @@
     "typecheck": "tsc --noEmit --incremental false",
     "prebuild": "npm run clean",
     "test:package": "./scripts/test-npm-package.sh",
-    "docs:generate": "typedoc",
+    "docs:generate": "typedoc && tsx scripts/generate-tool-directory.mts",
     "docs:serve": "cd docs/api && python3 -m http.server 8080",
     "docs:build": "npm run docs:generate && echo 'API documentation generated in docs/api/'",
     "docs:clean": "rm -rf docs/api"
@@ -48,7 +48,7 @@
     "@modelcontextprotocol/sdk": "^1.30.0",
     "fast-glob": "^3.3.2",
     "js-yaml": "^5.4.2",
-    "openai": "^6.1.0",
+    "openai": "^7.8.0",
     "tree-sitter": "^0.21.1",
     "tree-sitter-bash": "^0.21.0",
     "tree-sitter-c": "^0.21.4",
@@ -78,7 +78,7 @@
     "@types/node": "^26.1.2",
     "@typescript-eslint/eslint-plugin": "^8.45.0",
     "@typescript-eslint/parser": "^8.45.0",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "ajv": "^8.17.1",
     "eslint": "^10.2.1",
     "eslint-config-prettier": "^10.1.8",
@@ -90,7 +90,7 @@
     "tsx": "^4.6.0",
     "typedoc": "^0.28.13",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "mcp",

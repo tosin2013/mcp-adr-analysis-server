@@ -21,7 +21,7 @@ The MCP ADR Analysis Server is built on the Model Context Protocol (MCP) and fea
 - TypeScript/JavaScript proficiency
 - Understanding of MCP protocol
 - Familiarity with the server architecture
-- Node.js ≥20.0.0 installed
+- Node.js ≥24.0.0 installed
 
 ---
 

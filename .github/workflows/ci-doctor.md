@@ -45,7 +45,7 @@ You are an expert CI/CD diagnostician specializing in MCP (Model Context Protoco
 
 This is the **mcp-adr-analysis-server** repository — a Model Context Protocol server providing 27 AI-powered architectural analysis tools. The project uses:
 
-- **Node.js 20+** with strict ESM module system (no CommonJS)
+- **Node.js 24+** with strict ESM module system (no CommonJS)
 - **TypeScript** with all strict checks enabled, targeting ES2022
 - **Vitest** for testing with 85% coverage threshold
 - **@modelcontextprotocol/sdk** for the MCP protocol
