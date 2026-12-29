@@ -69,6 +69,16 @@ Backports are **not** routinely offered. We carry fixes forward on `main` and pu
 
 If your request doesn't fit those criteria, the answer is usually: upgrade to the latest release, or fork.
 
+## Verify release checkout
+
+Before retrying a failed release checkout, run **Actions → Verify release checkout → Run workflow** from `main`. This manual check uses the same credential selection as the release job. It identifies the credential source, checks repository access and performs a full checkout. It does not create branches, tags or releases.
+
+- If the API reports an authentication failure, check the selected credential for expiry, revocation and repository access. Manage `RELEASE_TOKEN` in GitHub Actions secrets. Never paste its value into logs or issues.
+- If the API succeeds but checkout fails, inspect the checkout step and Git authentication configuration before rotating credentials.
+- If only `GITHUB_TOKEN` was tested, a successful checkout does not confirm that a version-bump PR can trigger downstream CI. Check the automation identity and its Contents and Pull requests write permissions separately.
+
+Do not use a rerun of a merged PR as a credential test. A successful rerun may publish a package.
+
 ## Release pipeline mechanics
 
 Everything from PR merge to published npm package is automated. Here's the flow:
@@ -81,9 +91,9 @@ PR merges to main
 │ auto-release-on-merge.yml               │
 │ - Infers bump type from PR title/labels │
 │ - Bumps package.json version            │
-│ - Creates annotated tag vX.Y.Z          │
+│ - Opens and waits for version-bump PR   │
+│ - Tags the merged bump commit vX.Y.Z    │
 │ - Publishes Release Drafter draft       │
-│ - Opens a "chore: bump version" PR      │
 └─────────────────────────────────────────┘
       │ (tag push)
       ▼
