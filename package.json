@@ -39,6 +39,7 @@
     "typecheck": "tsc --noEmit --incremental false",
     "prebuild": "npm run clean",
     "test:package": "./scripts/test-npm-package.sh",
+    "docs:resources": "npm run build && node scripts/generate-resource-directory.mjs",
     "docs:generate": "typedoc && tsx scripts/generate-tool-directory.mts",
     "docs:serve": "cd docs/api && python3 -m http.server 8080",
     "docs:build": "npm run docs:generate && echo 'API documentation generated in docs/api/'",

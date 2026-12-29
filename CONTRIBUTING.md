@@ -141,6 +141,11 @@ For reusable logic in `src/utils/`:
 2. **Implement Changes**: Follow our coding standards above
 3. **Run Full Test Suite**: `npm test` (includes coverage verification)
 4. **Update Documentation**: Add/update relevant docs if needed
+
+   If resource discovery changes, run `npm run docs:resources` from the repository root.
+   This builds the server and saves both MCP resource listings to `docs/src/resources.json`.
+   For tool schema changes, run `npx --no-install tsx scripts/generate-tool-directory.mts`.
+   Commit the updated JSON with the implementation. CI compares both directories on Node.js 24 and 26.
 5. **Submit PR**: Use our PR template with clear description
 6. **CI Verification**: Ensure all automated checks pass
 

@@ -128,7 +128,7 @@
   margin: 1.75rem 0 0;
 }
 .start-links a,
-.directory button {
+.directory > button {
   background: #00685c;
   color: white;
   font-weight: 650;
@@ -146,7 +146,7 @@
   border-color: var(--edge);
 }
 .start-links a:hover,
-.directory button:hover {
+.directory > button:hover {
   background: #004c43;
   color: white;
   text-decoration: none;
@@ -326,4 +326,37 @@
   .adr-home .intro h1 {
     font-size: clamp(2.3rem, 8vw, 3.2rem);
   }
+}
+
+.resource-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.resource-controls select,
+.resource-controls button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--edge);
+  background: var(--wash);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+.resources h2 {
+  margin: 1.75rem 0 0.75rem;
+}
+.resources summary code {
+  overflow-wrap: anywhere;
+}
+.resources summary span {
+  display: block;
+  margin-left: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ifm-font-color-base);
+}
+.resources pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

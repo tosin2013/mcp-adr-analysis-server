@@ -223,6 +223,16 @@ describe('MCP protocol', () => {
     ]);
   });
 
+  it('reads an expanded resource template using its advertised host', async () => {
+    const uri = 'adr://validated_pattern/nodejs';
+    const { contents } = await client.readResource({ uri });
+    expect(contents[0]).toMatchObject({
+      uri,
+      mimeType: 'application/json',
+      text: expect.stringContaining('nodejs'),
+    });
+  });
+
   it('lists resources, and every concrete one dispatches to a handler', async () => {
     // 16 of the 17 concrete resources advertised here were dead: src/index.ts derived the
     // resource name from `url.pathname`, but for a non-special scheme like `adr://adr_list`

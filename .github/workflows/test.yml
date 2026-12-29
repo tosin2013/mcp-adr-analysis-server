@@ -98,6 +98,12 @@ jobs:
       - name: Build the project
         run: npm run build
 
+      - name: Check resource and tool directories
+        run: |
+          node scripts/generate-resource-directory.mjs --check
+          npx --no-install tsx scripts/generate-tool-directory.mts
+          git diff --exit-code -- docs/src/tools.json
+
       # Packs the tarball, installs it somewhere with no node_modules of its own,
       # and imports the AI-path entry points. This is the ONLY check that can
       # catch a runtime dependency misfiled under devDependencies -- the bug that
