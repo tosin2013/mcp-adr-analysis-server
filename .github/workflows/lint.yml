@@ -19,6 +19,16 @@ jobs:
         with:
           node-version: '24'
           cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
+
+      - name: Validate Mermaid diagrams
+        working-directory: docs
+        run: |
+          npm ci --ignore-scripts --no-audit
+          node --test scripts/check-mermaid.test.mjs
+          npm run check:mermaid
 
       - name: Debug environment
         run: |

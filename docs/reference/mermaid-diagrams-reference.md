@@ -4,6 +4,17 @@
 
 The MCP ADR Analysis Server automatically generates mermaid diagrams in ADRs and tool outputs to help visualize workflows, architectures, and processes. This reference documents all available diagram types and when they are used.
 
+## Check diagrams locally
+
+From the repository root, install the documentation dependencies and run the same syntax check as CI.
+
+```bash
+npm ci --prefix docs
+npm --prefix docs run check:mermaid
+```
+
+The checker parses Mermaid fences in Git-tracked Markdown and MDX files and checks standalone `.mmd` files. Stage new files with `git add` so the checker can find them. Each error points to the opening fence or the first line of a standalone file. Preview the rendered diagram separately to check layout and readability.
+
 ## Diagram Utility Module
 
 **Location**: `src/utils/mermaid-diagrams.ts`

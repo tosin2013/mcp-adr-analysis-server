@@ -16,24 +16,29 @@
     "dev": "echo '🌐 Starting Docusaurus development server...' && docusaurus start",
     "docs:build": "echo '🔨 Building Docusaurus for production...' && docusaurus build && echo '✅ Build complete!'",
     "clean": "echo '🧹 Cleaning build artifacts...' && rm -rf build .docusaurus && echo '✅ Cleanup complete!'",
-    "setup": "echo '🚀 Setting up Docusaurus documentation...' && npm install && echo '✅ Setup complete! Run npm run dev to start'"
+    "setup": "echo '🚀 Setting up Docusaurus documentation...' && npm install && echo '✅ Setup complete! Run npm run dev to start'",
+    "check:mermaid": "node scripts/check-mermaid.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.1.0",
     "@docusaurus/preset-classic": "^3.1.0",
     "@docusaurus/theme-mermaid": "^3.1.0",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "@easyops-cn/docusaurus-search-local": "^0.55.3"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.1.0",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.1.0",
-    "typescript": "~7.0.2"
+    "jsdom": "^31.3.0",
+    "mdast-util-from-markdown": "^2.0.3",
+    "mermaid": "^12.3.0",
+    "typescript": "~7.0.2",
+    "unist-util-visit": "^5.1.0"
   },
   "browserslist": {
     "production": [
