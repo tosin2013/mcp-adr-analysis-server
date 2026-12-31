@@ -1,0 +1,43 @@
+name: Verify release checkout
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Identify credential source
+        env:
+          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
+        run: |
+          if [[ "$HAS_RELEASE_TOKEN" == true ]]; then
+            echo "Testing RELEASE_TOKEN"
+          else
+            echo "::warning::RELEASE_TOKEN is missing. Testing GITHUB_TOKEN fallback only."
+          fi
+
+      - name: Verify selected credential and repository access
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          # Authenticate explicitly. The repository itself may allow anonymous reads.
+          gh api "repos/$GITHUB_REPOSITORY" --silent
+
+      - name: Reproduce release checkout without retaining credentials
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          persist-credentials: false
+
+      - name: Summarize result
+        run: |
+          echo "Checkout succeeded at $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Write access, tag creation and package publishing were not tested." >> "$GITHUB_STEP_SUMMARY"
