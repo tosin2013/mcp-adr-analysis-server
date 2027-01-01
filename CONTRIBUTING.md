@@ -163,9 +163,9 @@ _Note: Style and formatting are automated, so reviews focus on substance over sy
 
 ## Release Process
 
-Releases are fully automated on PR merge. The bump type (major / minor / patch) is inferred from your PR title and labels, so getting these right matters:
+Eligible merges propose a version PR. A maintainer merges that PR to approve publishing. The bump type (major / minor / patch) is inferred from your PR title and labels, so getting these right matters:
 
-- **Major bump**: PR title contains `BREAKING` / `BREAKING CHANGE`, or PR has the `breaking` / `breaking-change` / `major` label. Reserve for genuinely breaking changes — see [RELEASES.md](./RELEASES.md#what-counts-as-breaking) for the definition.
+- **Major bump**: Conventional breaking title such as `feat!:`, a title containing `breaking`, a `BREAKING CHANGE:` footer, or PR has the `breaking` / `breaking-change` / `major` label. Reserve for genuinely breaking changes — see [RELEASES.md](./RELEASES.md#what-counts-as-breaking) for the definition.
 - **Minor bump**: PR title starts with `feat:` / `feature:`, or PR has the `feature` / `enhancement` / `minor` label.
 - **Patch bump**: Default — any PR without the above markers. Covers fixes, chores, docs, refactors, and dependency bumps.
 

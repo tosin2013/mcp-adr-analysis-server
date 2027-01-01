@@ -1,6 +1,7 @@
 name: Lint
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, develop]
   pull_request:
@@ -22,6 +23,9 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             docs/package-lock.json
+
+      - name: Check release decisions
+        run: node --test scripts/release/*.test.mjs
 
       - name: Validate Mermaid diagrams
         working-directory: docs

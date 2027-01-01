@@ -1,6 +1,7 @@
 name: Build and Package
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     tags: ['v*']
