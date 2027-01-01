@@ -1,592 +1,145 @@
 name: Publish to NPM
 
+# Keep this filename as the npm trusted publisher. Only a reviewed version PR
+# merged by a maintainer triggers publication. Retry the same run for recovery.
 on:
-  # Allow manual publishing - will create release via Release Drafter
-  workflow_dispatch:
-    inputs:
-      version_bump:
-        description: 'Version bump type'
-        required: true
-        default: 'patch'
-        type: choice
-        options:
-          - patch
-          - minor
-          - major
-          - prerelease
-      skip_tests:
-        description: 'Skip tests for emergency releases'
-        required: false
-        default: false
-        type: boolean
-  # Trigger when tags are created (for compatibility with existing auto-release workflows)
   push:
-    tags:
-      - 'v*'
-  # Allow this workflow to be called from other workflows
-  workflow_call:
-    inputs:
-      version:
-        description: 'Version to publish (e.g., v1.2.3)'
-        required: false
-        type: string
-      skip_tests:
-        description: 'Skip tests for emergency releases'
-        required: false
-        default: false
-        type: boolean
-    # NPM_TOKEN no longer required - using OIDC Trusted Publishing
+    branches: [main]
+    paths: [package.json]
 
+permissions: {}
 jobs:
-  # First job: Create or update release via Release Drafter (for manual dispatch only)
-  create-release:
-    if: github.event_name == 'workflow_dispatch'
+  candidate:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      pull-requests: read
     outputs:
-      release-id: ${{ steps.release.outputs.id }}
-      release-tag: ${{ steps.release.outputs.tag_name }}
-      release-version: ${{ steps.release.outputs.name }}
+      version: ${{ steps.plan.outputs.version }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update Release Draft
-        id: drafter
-        uses: release-drafter/release-drafter@v7
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
-          config-name: release-drafter.yml
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify the merged PR, package, lockfile and tag
+        id: plan
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Determine next version
-        id: version
+          GH_TOKEN: ${{ github.token }}
         run: |
-          CURRENT_VERSION="${{ steps.drafter.outputs.resolved_version }}"
-          BUMP_TYPE="${{ github.event.inputs.version_bump }}"
-
-          echo "Current resolved version: $CURRENT_VERSION"
-          echo "Requested bump type: $BUMP_TYPE"
-
-          # If Release Drafter already resolved to a new version, use it
-          if [[ -n "$CURRENT_VERSION" && "$CURRENT_VERSION" != "null" ]]; then
-            NEW_VERSION="$CURRENT_VERSION"
-            echo "Using Release Drafter resolved version: $NEW_VERSION"
-          else
-            # Fallback: determine version from package.json and bump type
-            PACKAGE_VERSION=$(node -p "require('./package.json').version")
-            echo "Package.json version: $PACKAGE_VERSION"
-            
-            # Simple version bumping logic
-            IFS='.' read -ra VERSION_PARTS <<< "$PACKAGE_VERSION"
-            MAJOR=${VERSION_PARTS[0]}
-            MINOR=${VERSION_PARTS[1]}
-            PATCH=${VERSION_PARTS[2]}
-            
-            case "$BUMP_TYPE" in
-              major)
-                NEW_VERSION="$((MAJOR + 1)).0.0"
-                ;;
-              minor)
-                NEW_VERSION="$MAJOR.$((MINOR + 1)).0"
-                ;;
-              patch)
-                NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
-                ;;
-              prerelease)
-                NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))-beta.1"
-                ;;
-              *)
-                NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
-                ;;
-            esac
-            
-            echo "Calculated new version: $NEW_VERSION"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" > "$RUNNER_TEMP/prs.json"
+          version=$(node scripts/release/plan.mjs publish "$RUNNER_TEMP/prs.json")
+          if [[ -z "$version" ]]; then exit 0; fi
+          if git show-ref --verify --quiet "refs/tags/v$version"; then
+            test "$(git rev-parse "refs/tags/v$version^{commit}")" = "$GITHUB_SHA"
           fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
-          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
-          echo "tag=v$NEW_VERSION" >> $GITHUB_OUTPUT
-
-      - name: Update package.json version
-        run: |
-          NEW_VERSION="${{ steps.version.outputs.version }}"
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
-
-          echo "Target version: $NEW_VERSION"
-          echo "Current package.json version: $CURRENT_VERSION"
-
-          if [[ "$NEW_VERSION" != "$CURRENT_VERSION" ]]; then
-            echo "Updating package.json to version: $NEW_VERSION"
-            npm version $NEW_VERSION --no-git-tag-version
-            echo "✅ Package.json updated from $CURRENT_VERSION to $NEW_VERSION"
-          else
-            echo "✅ Package.json already at correct version: $NEW_VERSION"
-          fi
-
-      - name: Commit version bump
-        run: |
-          NEW_VERSION="${{ steps.version.outputs.version }}"
-
-          # Check if there are changes to commit
-          if git diff --exit-code package.json package-lock.json; then
-            echo "✅ No version changes to commit - package.json already at correct version"
-          else
-            echo "📝 Committing version bump changes..."
-            git config --local user.email "action@github.com"
-            git config --local user.name "GitHub Action"
-            git add package.json package-lock.json
-            git commit -m "chore: bump version to $NEW_VERSION"
-            git push origin main
-            echo "✅ Version bump committed and pushed"
-          fi
-
-      - name: Create/Update Release
-        id: release
-        run: |
-          TAG_NAME="${{ steps.version.outputs.tag }}"
-          VERSION="${{ steps.version.outputs.version }}"
-          DRAFT_ID="${{ steps.drafter.outputs.id }}"
-
-          echo "Creating release with tag: $TAG_NAME"
-
-          if [[ -n "$DRAFT_ID" && "$DRAFT_ID" != "null" ]]; then
-            echo "Publishing existing draft release: $DRAFT_ID"
-            
-            # Update and publish the draft
-            RELEASE_DATA=$(gh api repos/${{ github.repository }}/releases/$DRAFT_ID \
-              --method PATCH \
-              --field tag_name="$TAG_NAME" \
-              --field name="Release v$VERSION" \
-              --field draft=false \
-              --field prerelease=${{ github.event.inputs.version_bump == 'prerelease' }})
-              
-          else
-            echo "Creating new release"
-            
-            # Create new release
-            RELEASE_DATA=$(gh api repos/${{ github.repository }}/releases \
-              --method POST \
-              --field tag_name="$TAG_NAME" \
-              --field name="Release v$VERSION" \
-              --field body="Release $VERSION" \
-              --field draft=false \
-              --field prerelease=${{ github.event.inputs.version_bump == 'prerelease' }})
-          fi
-
-          RELEASE_ID=$(echo "$RELEASE_DATA" | jq -r '.id')
-          RELEASE_TAG=$(echo "$RELEASE_DATA" | jq -r '.tag_name')
-          RELEASE_NAME=$(echo "$RELEASE_DATA" | jq -r '.name')
-
-          echo "id=$RELEASE_ID" >> $GITHUB_OUTPUT
-          echo "tag_name=$RELEASE_TAG" >> $GITHUB_OUTPUT
-          echo "name=$RELEASE_NAME" >> $GITHUB_OUTPUT
-
-          echo "✅ Release created: $RELEASE_NAME ($RELEASE_TAG)"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  # Second job: Test and publish to NPM
-  test-and-publish:
+  package:
+    needs: candidate
+    if: needs.candidate.outputs.version != ''
     runs-on: ubuntu-latest
-    needs: [create-release]
-    # Run in all entry paths EXCEPT when create-release actively failed.
-    #
-    # Expected results of needs.create-release.result:
-    #   - 'success'   → workflow_dispatch path succeeded; test-and-publish should run
-    #   - 'skipped'   → create-release's `if: github.event_name == 'workflow_dispatch'`
-    #                   evaluated false, which happens for push/workflow_call paths;
-    #                   test-and-publish still needs to run
-    #   - 'failure'   → workflow_dispatch path hit an error; don't attempt publish
-    #   - 'cancelled' → don't attempt publish
-    #
-    # Historical note (#787): the previous condition checked
-    # `github.event_name == 'workflow_call'` to detect the reusable-workflow-call
-    # path. But inside a reusable workflow, `github.event_name` reflects the
-    # CALLER's event (e.g. `pull_request` when called from auto-release-on-merge),
-    # NOT `workflow_call`. That silently skipped this job for every
-    # auto-release-driven publish, causing v2.5.1–v2.5.3 to land on GitHub but
-    # never reach npm. The broader `!= 'failure'` check handles all paths.
-    if: always() && needs.create-release.result != 'failure' && needs.create-release.result != 'cancelled'
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: ./scripts/test-mcp-server.sh
+      - run: bash scripts/verify-packaged-runtime.sh
+      - name: Pack the verified build
+        run: |
+          npm pack --ignore-scripts
+          mv mcp-adr-analysis-server-*.tgz release.tgz
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: npm-${{ github.sha }}
+          path: release.tgz
+          if-no-files-found: error
+          overwrite: true
+
+  npm:
+    needs: [candidate, package]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: npm-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.candidate.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: npm-${{ github.sha }}
+      - name: Check npm CLI, package identity and existing publication
+        id: plan
+        run: |
+          node -e 'const [major, minor, patch] = process.argv[1].split(".").map(Number); if (!(major > 11 || major === 11 && (minor > 5 || minor === 5 && patch >= 1))) process.exit(1)' "$(npm --version)"
+          tar -xOf release.tgz package/package.json | jq -e --arg v "$VERSION" '.name == "mcp-adr-analysis-server" and .version == $v'
+          node scripts/release/npm.mjs plan "$VERSION" release.tgz >> "$GITHUB_OUTPUT"
+      - name: Publish verified tarball with npm Trusted Publishing
+        if: steps.plan.outputs.exists == 'false'
+        env:
+          DIST_TAG: ${{ steps.plan.outputs.tag }}
+        run: npm publish ./release.tgz --ignore-scripts --tag "$DIST_TAG" --provenance --access public
+      - name: Confirm registry integrity and dist-tag
+        env:
+          DIST_TAG: ${{ steps.plan.outputs.tag }}
+          ALREADY_PUBLISHED: ${{ steps.plan.outputs.exists }}
+        run: node scripts/release/npm.mjs verify "$VERSION" release.tgz
+
+  release:
+    needs: [candidate, npm]
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-      packages: write
-      id-token: write # Required for NPM OIDC Trusted Publishing
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Determine version and source
-        id: version
-        run: |
-          # NOTE: Detect the workflow_call path by `inputs.version` being set,
-          # NOT by `github.event_name == 'workflow_call'`. Inside a reusable
-          # workflow, `github.event_name` reflects the CALLER's event (e.g.
-          # `pull_request`), not `workflow_call`. This is the same trap that
-          # silently skipped the outer test-and-publish gate before #814.
-          # `inputs.version` is only populated on the workflow_call path,
-          # making it a reliable discriminator.
-          if [[ -n "${{ inputs.version }}" ]]; then
-            # Called from another workflow with version
-            TAG_NAME="${{ inputs.version }}"
-            VERSION=${TAG_NAME#v}  # Remove 'v' prefix
-            SOURCE="workflow_call"
-            echo "🔄 Publishing from workflow call: ${TAG_NAME} (version: ${VERSION})"
-          elif [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == refs/tags/* ]]; then
-            # Triggered by tag push
-            TAG_NAME="${{ github.ref_name }}"
-            VERSION=${TAG_NAME#v}  # Remove 'v' prefix
-            SOURCE="tag_push"
-            echo "🏷️ Publishing from existing tag: ${TAG_NAME} (version: ${VERSION})"
-          elif [[ "${{ needs.create-release.result }}" == "success" ]]; then
-            # From release creation job
-            TAG_NAME="${{ needs.create-release.outputs.release-tag }}"
-            VERSION=${TAG_NAME#v}  # Remove 'v' prefix
-            SOURCE="release_drafter"
-            echo "📝 Publishing from Release Drafter: ${TAG_NAME} (version: ${VERSION})"
-          else
-            echo "❌ Could not determine version source"
-            exit 1
-          fi
-
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-          echo "source=${SOURCE}" >> $GITHUB_OUTPUT
-          echo "tag=${TAG_NAME}" >> $GITHUB_OUTPUT
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          # Check the bundled npm version before using OIDC Trusted Publishing.
-          node-version: '24'
-          cache: 'npm'
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Verify npm version for OIDC Trusted Publishing
-        run: |
-          echo "=== Verifying npm version for OIDC Trusted Publishing ==="
-          NPM_VERSION=$(npm --version)
-          echo "npm version: $NPM_VERSION"
-
-          # OIDC Trusted Publishing requires npm >= 11.5.1.
-          # https://docs.npmjs.com/trusted-publishers/
-          # https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/
-          # Symptom of running on npm 10: `Signed provenance statement` succeeds,
-          # then `PUT https://registry.npmjs.org/...` returns 404 because TP-OIDC
-          # auth is silently skipped. See npm/cli#9088.
-          REQUIRED_NPM="11.5.1"
-          if [[ "$(printf '%s\n%s' "$REQUIRED_NPM" "$NPM_VERSION" | sort -V | head -n1)" != "$REQUIRED_NPM" ]]; then
-            echo "⚠️ npm $NPM_VERSION is below required $REQUIRED_NPM for Trusted Publishing"
-            # NOTE: Use --force to work around the well-known "npm self-upgrade
-            # MODULE_NOT_FOUND" race where npm 10.x loses access to its own deps
-            # (e.g. promise-retry) mid-upgrade. Pin to a specific known-good
-            # version rather than `@latest` for determinism. See npm/cli#3268.
-            echo "Installing npm@${REQUIRED_NPM}..."
-            npm install -g "npm@${REQUIRED_NPM}" --force --no-audit --no-fund
-            echo "✅ npm upgraded to $(npm --version)"
-          else
-            echo "✅ npm $NPM_VERSION satisfies the >= $REQUIRED_NPM requirement for Trusted Publishing"
-          fi
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run linting
-        if: ${{ !inputs.skip_tests && !github.event.inputs.skip_tests }}
-        run: npm run lint
-
-      - name: Build project
-        run: |
-          echo "Building project..."
-          npm run build
-
-          # Verify build completed successfully
-          echo "=== Build Verification ==="
-          if [ -d "dist" ]; then
-            echo "✅ dist directory created"
-            if [ -f "dist/src/index.js" ]; then
-              echo "✅ Main entry point built successfully"
-              echo "File size: $(ls -lh dist/src/index.js | awk '{print $5}')"
-            else
-              echo "❌ Main entry point not built"
-              echo "Contents of dist:"
-              ls -la dist/ || echo "dist directory empty"
-              exit 1
-            fi
-          else
-            echo "❌ Build failed - no dist directory created"
-            exit 1
-          fi
-
-      # Tests run AFTER the build, not before. tests/integration/mcp-protocol.test.ts
-      # exercises the BUILT server (dist/src/index.js) because that is what ships to npm,
-      # and it fails fast when the artifact is missing. This workflow used to test first,
-      # which broke every publish from v2.6.21 to v2.7.5 -- ten consecutive releases,
-      # none of which reached npm. test.yml already builds first (make node-compat depends
-      # on build); publish.yml did not, and that difference was not checked when the test
-      # was added.
-      - name: Run tests
-        if: ${{ !inputs.skip_tests && !github.event.inputs.skip_tests }}
-        run: npm test
-
-      - name: Test MCP server functionality
-        run: |
-          echo "Testing MCP server functionality before publish..."
-
-          # Use comprehensive MCP server test script
-          ./scripts/test-mcp-server.sh
-
-          # Also verify the built server can be syntax-checked
-          if node --check dist/src/index.js; then
-            echo "✅ Built server syntax is valid"
-          else
-            echo "❌ Built server has syntax errors - aborting publish"
-            exit 1
-          fi
-
-      - name: Verify package.json
-        run: |
-          echo "Verifying package.json for npm publish..."
-
-          # Check required fields
-          if ! grep -q '"name"' package.json; then
-            echo "❌ Missing package name"
-            exit 1
-          fi
-
-          if ! grep -q '"version"' package.json; then
-            echo "❌ Missing package version"
-            exit 1
-          fi
-
-          if ! grep -q '"description"' package.json; then
-            echo "❌ Missing package description"
-            exit 1
-          fi
-
-          echo "✅ Package.json is valid for publishing"
-
-      - name: Sync package.json with release version
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
-
-          echo "Target version: $VERSION"
-          echo "Current package.json version: $CURRENT_VERSION"
-
-          if [[ "$VERSION" != "$CURRENT_VERSION" ]]; then
-            echo "Updating package.json to version: $VERSION"
-            npm version $VERSION --no-git-tag-version
-            echo "✅ Package.json updated from $CURRENT_VERSION to $VERSION"
-          else
-            echo "✅ Package.json already at correct version: $VERSION"
-          fi
-
-          echo "NEW_VERSION=$VERSION" >> $GITHUB_ENV
-
-      - name: Verify distribution package
-        run: |
-          echo "Verifying distribution package..."
-
-          # Debug: Check what files exist
-          echo "=== Build Output Debug ==="
-          echo "Current directory: $(pwd)"
-          echo "Files in current directory:"
-          ls -la
-          echo "Checking for dist directory:"
-          if [ -d "dist" ]; then
-            echo "✅ dist directory exists"
-            echo "Contents of dist:"
-            ls -la dist/
-            if [ -d "dist/src" ]; then
-              echo "✅ dist/src directory exists"
-              echo "Contents of dist/src:"
-              ls -la dist/src/
-              if [ -f "dist/src/index.js" ]; then
-                echo "✅ dist/src/index.js exists"
-              else
-                echo "❌ dist/src/index.js missing"
-                exit 1
-              fi
-            else
-              echo "❌ dist/src directory missing"
-              exit 1
-            fi
-          else
-            echo "❌ dist directory missing - build failed"
-            exit 1
-          fi
-
-          echo "✅ Distribution package verification complete"
-
-      - name: Test package installation
-        run: |
-          echo "Testing package installation..."
-
-          # Test package creation directly from main directory (not npm-package)
-          echo "=== Testing Package Creation ==="
-          npm pack --dry-run
-
-          # Verify main entry point exists
-          MAIN_ENTRY=$(node -p "require('./package.json').main")
-          echo "Checking for main entry point: $MAIN_ENTRY"
-          if [ ! -f "$MAIN_ENTRY" ]; then
-            echo "❌ Main entry point not found: $MAIN_ENTRY"
-            echo "Available files:"
-            find . -name "*.js" -type f | head -10
-            exit 1
-          else
-            echo "✅ Main entry point found: $MAIN_ENTRY"
-            echo "File size: $(ls -lh "$MAIN_ENTRY" | awk '{print $5}')"
-          fi
-
-          # Test that the entry point is valid JavaScript
-          if node --check "$MAIN_ENTRY"; then
-            echo "✅ Main entry point has valid syntax"
-          else
-            echo "❌ Main entry point has syntax errors"
-            exit 1
-          fi
-
-          echo "✅ Package is ready for publishing"
-
-      - name: Publish to NPM
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          TAG_NAME="${{ steps.version.outputs.tag }}"
-
-          # Determine npm dist-tag.
-          #
-          # Prereleases keep their conventional tag (beta/alpha/rc bucket).
-          #
-          # Stable releases ONLY claim `latest` if they are strictly newer than
-          # the current `latest` on npm. This guards against the silent-downgrade
-          # bug we hit during the v2.6.0/v2.6.1/v2.6.2 backfill: publishing an
-          # older version with `npm publish --tag latest` overwrites `latest`,
-          # causing fresh `npm install <pkg>` to suddenly pull an older release.
-          #
-          # When the version being published is older than (or equal to) the
-          # current `latest`, we publish under the `previous` dist-tag instead.
-          # That keeps the version installable via `npm install <pkg>@previous`
-          # or `@<exact-version>` without touching `latest`.
-          if [[ "${{ github.event.inputs.version_bump }}" == "prerelease" ]] || [[ "$VERSION" == *"beta"* ]] || [[ "$VERSION" == *"alpha"* ]] || [[ "$VERSION" == *"rc"* ]]; then
-            echo "Publishing prerelease version: $VERSION"
-            PUBLISH_TAG="beta"
-          else
-            echo "Determining stable dist-tag for $VERSION..."
-            # Query current `latest` on npm. Returns empty if package doesn't
-            # exist yet (first-ever publish) or on transient registry errors.
-            CURRENT_LATEST=$(npm view mcp-adr-analysis-server@latest version 2>/dev/null || echo "")
-
-            if [[ -z "$CURRENT_LATEST" ]]; then
-              echo "  No existing 'latest' on npm — claiming 'latest' for $VERSION"
-              PUBLISH_TAG="latest"
-            else
-              # Semver-aware compare via `sort -V`. If $VERSION sorts last AND
-              # is not equal to $CURRENT_LATEST, it is strictly greater.
-              HIGHEST=$(printf '%s\n%s' "$VERSION" "$CURRENT_LATEST" | sort -V | tail -n1)
-              if [[ "$HIGHEST" == "$VERSION" && "$VERSION" != "$CURRENT_LATEST" ]]; then
-                echo "  $VERSION > current 'latest' ($CURRENT_LATEST) — claiming 'latest'"
-                PUBLISH_TAG="latest"
-              else
-                echo "::warning::Publishing $VERSION which is <= current 'latest' ($CURRENT_LATEST). Using dist-tag 'previous' to avoid downgrading 'latest'. Install via 'npm install mcp-adr-analysis-server@$VERSION' for the exact version."
-                PUBLISH_TAG="previous"
-              fi
-            fi
-          fi
-
-          echo "Publishing with --tag $PUBLISH_TAG"
-          # OIDC Trusted Publishing — no token required.
-          npm publish --tag "$PUBLISH_TAG" --provenance --access public
-
-          echo "✅ Successfully published to NPM"
-          echo "   Version: $VERSION"
-          echo "   Tag: $TAG_NAME"
-          echo "   NPM dist-tag: $PUBLISH_TAG"
-          echo "   Package URL: https://www.npmjs.com/package/mcp-adr-analysis-server/v/$VERSION"
-
-          echo "NPM_PUBLISH_TAG=$PUBLISH_TAG" >> $GITHUB_ENV
-          echo "NPM_PACKAGE_URL=https://www.npmjs.com/package/mcp-adr-analysis-server/v/$VERSION" >> $GITHUB_ENV
-
-      - name: Verify NPM dist-tags
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          PUBLISH_TAG="${{ env.NPM_PUBLISH_TAG }}"
-
-          echo "Verifying npm dist-tags..."
-
-          # Wait a moment for npm registry to update
-          sleep 2
-
-          # Check that the version exists
-          if npm view mcp-adr-analysis-server@$VERSION version >/dev/null 2>&1; then
-            echo "✅ Version $VERSION exists on npm"
-          else
-            echo "⚠️ Version $VERSION not yet visible on npm (may need a moment to propagate)"
-          fi
-
-          # Check dist-tags
-          DIST_TAGS=$(npm view mcp-adr-analysis-server dist-tags --json 2>/dev/null || echo "{}")
-          echo "Current npm dist-tags:"
-          echo "$DIST_TAGS" | jq '.' || echo "$DIST_TAGS"
-
-          # Verify our tag is set correctly
-          TAG_VERSION=$(npm view mcp-adr-analysis-server@$PUBLISH_TAG version 2>/dev/null || echo "")
-          if [[ "$TAG_VERSION" == "$VERSION" ]]; then
-            echo "✅ NPM dist-tag '$PUBLISH_TAG' correctly points to version $VERSION"
-          else
-            echo "⚠️ NPM dist-tag '$PUBLISH_TAG' points to $TAG_VERSION (expected $VERSION)"
-          fi
-
-      - name: Update GitHub Release with NPM info
-        if: ${{ steps.version.outputs.source == 'release_drafter' }}
-        run: |
-          RELEASE_ID="${{ needs.create-release.outputs.release-id }}"
-          VERSION="${{ steps.version.outputs.version }}"
-          PUBLISH_TAG="${{ env.NPM_PUBLISH_TAG }}"
-
-          # Get current release body
-          CURRENT_BODY=$(gh api repos/${{ github.repository }}/releases/$RELEASE_ID --jq '.body')
-
-          # Create NPM publication info using printf to avoid YAML linter issues
-          NPM_INFO=$(printf '\n\n## 📦 NPM Publication\n\nThis release has been published to NPM:\n\n- **Package**: [`mcp-adr-analysis-server@%s`](https://www.npmjs.com/package/mcp-adr-analysis-server/v/%s)\n- **Install**: `npm install -g mcp-adr-analysis-server@%s`\n- **Tag**: `%s`\n\n---\n🤖 NPM publication completed automatically' "$VERSION" "$VERSION" "$VERSION" "$PUBLISH_TAG")
-
-          # Combine current body with NPM info
-          UPDATED_BODY="${CURRENT_BODY}${NPM_INFO}"
-
-          # Update the release
-          gh api repos/${{ github.repository }}/releases/$RELEASE_ID \
-            --method PATCH \
-            --field body="$UPDATED_BODY"
-            
-          echo "✅ Updated GitHub release with NPM publication info"
+          persist-credentials: false
+      - name: Tag the tested commit and create the GitHub release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Notify success
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.candidate.outputs.version }}
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          TAG_NAME="${{ steps.version.outputs.tag }}"
-          SOURCE="${{ steps.version.outputs.source }}"
-          PUBLISH_TAG="${{ env.NPM_PUBLISH_TAG }}"
-          PACKAGE_URL="${{ env.NPM_PACKAGE_URL }}"
+          tag="v$VERSION"
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$GITHUB_SHA"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
+          fi
+          if gh release view "$tag" --json isDraft --jq '.isDraft' | grep -qx false; then exit 0; fi
+          args=()
+          if [[ "$VERSION" == *-beta.* ]]; then args+=(--prerelease); fi
+          gh release create "$tag" --verify-tag --generate-notes --title "Release $tag" "${args[@]}"
 
-          echo ""
-          echo "================================================"
-          echo "🎉 Successfully published to NPM!"
-          echo "================================================"
-          echo "📦 Package: mcp-adr-analysis-server"
-          echo "🏷️  Version: $VERSION"
-          echo "🔖 Git Tag: $TAG_NAME"
-          echo "📌 NPM dist-tag: $PUBLISH_TAG"
-          echo "📝 Source: $SOURCE"
-          echo "🔗 Package URL: $PACKAGE_URL"
-          echo "📥 Install: npm install -g mcp-adr-analysis-server@$VERSION"
-          echo "================================================"
+  registry:
+    needs: [candidate, release]
+    if: "!contains(needs.candidate.outputs.version, '-')"
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/publish-mcp-registry.yml
+    with:
+      version: ${{ needs.candidate.outputs.version }}

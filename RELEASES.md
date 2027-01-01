@@ -1,6 +1,6 @@
 # Release Policy
 
-This document describes how `mcp-adr-analysis-server` is released: cadence, versioning policy, deprecation windows, and the mechanics of the publish pipeline. If you're reading this as a contributor or downstream consumer, the short version is: we follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), the release pipeline is fully automated on PR merge, and breaking changes are announced at least one minor version in advance.
+This document describes how `mcp-adr-analysis-server` is released: cadence, versioning policy, deprecation windows, and the mechanics of the publish pipeline. If you're reading this as a contributor or downstream consumer, the short version is: we follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), a maintainer approves publication by merging the version PR, and breaking changes are announced at least one minor version in advance.
 
 **Related docs:** [`CHANGELOG.md`](./CHANGELOG.md) for the per-version history, [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the contribution process, [`SECURITY.md`](./SECURITY.md) for vulnerability disclosure (tracked in #758).
 
@@ -10,7 +10,7 @@ We follow Semantic Versioning. In this project that means:
 
 | Bump                | When                                                                             | Triggered by                                                                                                        |
 | ------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **Major** (`X.0.0`) | Breaking changes to the MCP tool surface, public TypeScript types, or CLI flags  | PR title/body contains `BREAKING` / `BREAKING CHANGE`, or PR has the `breaking` / `breaking-change` / `major` label |
+| **Major** (`X.0.0`) | Breaking changes to the MCP tool surface, public TypeScript types, or CLI flags  | Conventional breaking title such as `feat!:`, a title containing `breaking`, a `BREAKING CHANGE:` footer, or PR has the `breaking` / `breaking-change` / `major` label |
 | **Minor** (`0.X.0`) | New MCP tools, new public APIs, non-breaking feature additions                   | PR title starts with `feat` / `feature`, or PR has the `feature` / `enhancement` / `minor` label                    |
 | **Patch** (`0.0.X`) | Bug fixes, security patches, documentation, dependency bumps, internal refactors | Default — any PR without the above markers                                                                          |
 
@@ -31,8 +31,8 @@ Adding new tools, adding optional input fields, widening return types, and addin
 
 We do not ship on a fixed calendar. Instead:
 
-- **Patch releases** ship whenever a PR merges to `main`. Expect multiple per week during active development. The [Dependabot auto-merge workflow](./.github/workflows/dependabot-auto-merge.yml) (tracked in PR #783) batches most low-risk dependency bumps automatically.
-- **Minor releases** ship when a feature-bearing PR merges — typically every 2–6 weeks.
+- **Patch releases** are proposed when an eligible PR merges to `main`. Expect multiple per week during active development. The [Dependabot auto-merge workflow](./.github/workflows/dependabot-auto-merge.yml) (tracked in PR #783) batches most low-risk dependency bumps automatically.
+- **Minor releases** are proposed when a feature-bearing PR merges — typically every 2–6 weeks.
 - **Major releases** ship roughly **quarterly**, gated on a tracking milestone. Milestones are named for the
   work they hold, not the version they land in — a version is an output, and a milestone named `v2.6` that
   is still open after the tree reaches v2.7.5 is a claim nothing checks. The current milestones are:
@@ -69,77 +69,18 @@ Backports are **not** routinely offered. We carry fixes forward on `main` and pu
 
 If your request doesn't fit those criteria, the answer is usually: upgrade to the latest release, or fork.
 
-## Verify release checkout
-
-Before retrying a failed release checkout, run **Actions → Verify release checkout → Run workflow** from `main`. This manual check uses the same credential selection as the release job. It identifies the credential source, checks repository access and performs a full checkout. It does not create branches, tags or releases.
-
-- If the API reports an authentication failure, check the selected credential for expiry, revocation and repository access. Manage `RELEASE_TOKEN` in GitHub Actions secrets. Never paste its value into logs or issues.
-- If the API succeeds but checkout fails, inspect the checkout step and Git authentication configuration before rotating credentials.
-- If only `GITHUB_TOKEN` was tested, a successful checkout does not confirm that a version-bump PR can trigger downstream CI. Check the automation identity and its Contents and Pull requests write permissions separately.
-
-Do not use a rerun of a merged PR as a credential test. A successful rerun may publish a package.
-
 ## Release pipeline mechanics
 
-Everything from PR merge to published npm package is automated. Here's the flow:
+See the [release operator guide](.github/AUTO-RELEASE-GUIDE.md) for setup, preflight, manual preparation and recovery.
 
-```
-PR merges to main
-      │
-      ▼
-┌─────────────────────────────────────────┐
-│ auto-release-on-merge.yml               │
-│ - Infers bump type from PR title/labels │
-│ - Bumps package.json version            │
-│ - Opens and waits for version-bump PR   │
-│ - Tags the merged bump commit vX.Y.Z    │
-│ - Publishes Release Drafter draft       │
-└─────────────────────────────────────────┘
-      │ (tag push)
-      ▼
-┌─────────────────────────────────────────┐
-│ publish.yml                             │
-│ - Runs typecheck + tests                │
-│ - Builds dist/                          │
-│ - Publishes to npm via OIDC Trusted     │
-│   Publishing (no NPM_TOKEN needed)      │
-│ - Tags the release on the `latest` or   │
-│   `beta` dist-tag                       │
-└─────────────────────────────────────────┘
-      │
-      ▼
-┌─────────────────────────────────────────┐
-│ publish-mcp-registry.yml                │
-│ - Syncs server.json version via jq      │
-│ - Publishes to                          │
-│   registry.modelcontextprotocol.io      │
-│   using github-oidc auth                │
-└─────────────────────────────────────────┘
-```
-
-### Workflows involved
-
-- **[`auto-release-on-merge.yml`](./.github/workflows/auto-release-on-merge.yml)** — entry point. Runs on any PR merge to `main` (except Dependabot; that path goes through the auto-merge workflow instead).
-- **[`publish.yml`](./.github/workflows/publish.yml)** — NPM publisher. Triggered by tag push, manual `workflow_dispatch`, or called from `auto-release-on-merge`. Uses npm 11+ OIDC Trusted Publishing — no stored `NPM_TOKEN` secret.
-- **[`publish-mcp-registry.yml`](./.github/workflows/publish-mcp-registry.yml)** — MCP Registry publisher. Runs after `publish.yml` succeeds. Uses `github-oidc` auth for the MCP Publisher CLI.
-- **[`release-drafter.yml`](./.github/release-drafter.yml)** — configuration for the draft release notes that `auto-release-on-merge` publishes. Categories align with [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) so drafts paste cleanly into `CHANGELOG.md`.
-- **[`dependabot-auto-merge.yml`](./.github/workflows/dependabot-auto-merge.yml)** — auto-approves and merges low-risk Dependabot PRs (patch + minor bumps, excluding `@modelcontextprotocol/sdk` and major bumps).
+- [Prepare release PR](.github/workflows/auto-release-on-merge.yml) uses the built-in GitHub token to propose a version change on `release/version-bump`. It dispatches the existing build, lint and test workflows at that branch. A maintainer reviews and merges the proposal. The workflow never writes directly to main.
+- [Publish to NPM](.github/workflows/publish.yml) checks that the main push is the merged version PR and that both manifests agree. It builds and tests without publishing permissions. A separate job publishes the tarball with npm Trusted Publishing and checks its integrity. GitHub release creation follows successful verification. Neither a tag push nor a draft starts a second publish.
+- [Release Drafter](.github/workflows/release-drafter.yml) provides a preview. The final GitHub release uses generated notes. Review the migration guide and update release notes as needed.
+- [MCP Registry synchronization](.github/workflows/publish-mcp-registry.yml) runs as a reusable workflow with the exact stable version. It reads the tagged server manifest and confirms that version is available from npm.
 
 ### Skipping a release
 
-If a PR shouldn't trigger a release (e.g., docs-only, CI-only, version-bump follow-ups), apply the **`no-release`** label. The `auto-release-on-merge.yml` workflow skips the release steps when it sees that label. `skip-changelog` also works and additionally excludes the PR from the Release Drafter output.
-
-The auto-generated version-bump PRs (titled `chore: bump version to vX.Y.Z`) are labelled `no-release` by default, which prevents an infinite release loop.
-
-### Manual / emergency releases
-
-If CI is broken or you need to ship out-of-band:
-
-1. Run the `publish.yml` workflow manually from the Actions tab (`workflow_dispatch`). Pick the `version_bump` type.
-2. For emergencies only, check `skip_tests: true` on the dispatch form. This is logged to the workflow summary.
-3. Alternatively, if a tag is already created, pushing it (`git push origin vX.Y.Z`) will trigger `publish.yml` directly — skipping the `create-release` job that only runs on `workflow_dispatch`.
-
-Local npm publishes require 2FA; CI uses OIDC Trusted Publishing and does not require a token.
+Apply `no-release` before merging a change that should not propose a version bump. See [release configuration](.github/auto-release.config.json) for the complete skip list. The version branch is excluded from recursive preparation. Do not add skip labels to a version PR intended for publication.
 
 ## MCP Registry
 
